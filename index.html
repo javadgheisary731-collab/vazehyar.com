@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1B33" />
+  <meta name="description" content="واژه‌یار فارسی (VAZHEYAR) — گنجینه هوشمند زبان، ادبیات و واژگان فارسی | معمار و توسعه‌دهنده: جواد قیصری" />
+  <title>واژه‌یار فارسی | VAZHEYAR — واژه‌نامه جامع فارسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F1B33;
+      --navy-2: #192A4D;
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.11);
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.15);
+      --bg: #F4F6FA;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-solid: #FFFFFF;
+      --text: #0F1B33;
+      --text-muted: #5A667E;
+      --border: rgba(15, 27, 51, 0.1);
+      --shadow: 0 10px 26px rgba(15, 27, 51, 0.07);
+      --glass: blur(14px);
+      --font-scale: 1;
+      --success: #10B981;
+      --error: #EF4444;
+      --nav-h: 66px;
+      --header-h: 76px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090E1C;
+      --surface: rgba(17, 25, 45, 0.93);
+      --surface-solid: #131C31;
+      --text: #F4F6FC;
+      --text-muted: #9AA5BE;
+      --border: rgba(244, 246, 252, 0.11);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-contrast="high"] {
+      --border: rgba(37, 99, 235, 0.55);
+      --text-muted: var(--text);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      font-size: calc(14px * var(--font-scale));
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:active { transform: scale(0.97); }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    /* Header */
+    .app-header {
+      position: sticky; top: 0; z-index: 120;
+      min-height: var(--header-h);
+      background: color-mix(in srgb, var(--navy) 96%, transparent);
+      color: #FFFFFF; backdrop-filter: var(--glass);
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 18px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
+    .brand-logo { width: 48px; height: 48px; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(212,175,55,0.22)); }
+    .brand-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .brand-info h1 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+    .brand-info .slogan {
+      font-size: 0.76rem; color: #E8CF78; font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-info .dev {
+      font-size: 0.67rem; color: rgba(255,255,255,0.8);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .dev-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover { background: rgba(212,175,55,0.22); border-color: var(--gold); color: var(--gold); }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: none; gap: 5px; align-items: center; flex-wrap: wrap;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 7px 18px; position: sticky; top: var(--header-h); z-index: 100;
+      backdrop-filter: var(--glass);
+    }
+    .desktop-nav button {
+      padding: 6px 11px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
+      color: var(--text-muted); transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .desktop-nav button:hover, .desktop-nav button.active { background: var(--blue-soft); color: var(--blue); }
+    [data-theme="dark"] .desktop-nav button.active { background: var(--gold-soft); color: var(--gold); }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none !important; }
+      main { padding-bottom: 42px !important; }
+    }
+
+    main {
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-h) + 26px);
+    }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeUp 0.28s var(--ease); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+      height: var(--nav-h); background: var(--surface-solid);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr); align-items: center;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+    }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 0.65rem; color: var(--text-muted); height: 100%; font-weight: 600;
+    }
+    .bnav-btn.active { color: var(--blue); }
+    [data-theme="dark"] .bnav-btn.active { color: var(--gold); }
+
+    /* Cards — NO == or decorative bars */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px;
+      box-shadow: var(--shadow); backdrop-filter: var(--glass);
+      margin-bottom: 14px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card-title { margin: 0; font-size: 0.98rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-title .t-ico {
+      width: 28px; height: 28px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--blue-soft); color: var(--blue); flex-shrink: 0;
+    }
+    .card-title .t-ico.gold { background: var(--gold-soft); color: #B48A14; }
+    .muted { color: var(--text-muted); font-size: 0.81rem; }
+
+    /* Compact Search Hero */
+    .search-hero {
+      max-width: 800px; margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff; border-radius: 20px; padding: 16px 18px 14px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 14px 32px rgba(15, 27, 51, 0.2);
+    }
+    .search-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+    .search-hero h2 { margin: 0; font-size: 1.04rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .search-box {
+      display: flex; align-items: center; gap: 5px;
+      background: #fff; color: #0F1B33;
+      border-radius: 12px; padding: 4px 6px; height: 46px;
+      border: 2px solid transparent; transition: border-color 0.2s ease;
+    }
+    .search-box:focus-within { border-color: var(--gold); }
+    .search-box input {
+      flex: 1; border: none; outline: none; background: transparent;
+      padding: 5px 8px; font-size: 0.94rem; color: #0F1B33; min-width: 0;
+    }
+    .s-ico { color: #5A667E; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }
+    .s-ico:hover { background: rgba(15,27,51,0.08); color: var(--blue); }
+    .btn-search {
+      background: var(--blue); color: #fff; font-weight: 700;
+      padding: 0 15px; height: 36px; border-radius: 9px; font-size: 0.84rem;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .search-options { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 9px; }
+    .chip {
+      padding: 4px 10px; border-radius: 99px; font-size: 0.73rem; font-weight: 600;
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+    }
+    .chip:hover, .chip.active { background: var(--gold); color: #0F1B33; border-color: var(--gold); }
+
+    .chip-light {
+      padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 600;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    }
+    .chip-light:hover, .chip-light.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* Tighter spacing between options & pills */
+    .word-pill-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .word-pill {
+      padding: 5px 10px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      font-weight: 600; font-size: 0.81rem; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .word-pill:hover, .word-pill.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .pill-x { width: 17px; height: 17px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; background: rgba(128,128,128,0.14); }
+    .pill-x:hover { background: var(--error); color: #fff; }
+
+    .compact-drawer {
+      margin-top: 10px; padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-solid); border: 1px solid rgba(212,175,55,0.38);
+      display: none;
+    }
+    .compact-drawer.show { display: block; }
+
+    /* Graphic Result Rows (NO == badges) */
+    .result-icon-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin: 10px 0; }
+    .graphic-stat {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+      padding: 8px 9px; display: flex; align-items: center; gap: 7px;
+    }
+    .gs-ico {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--blue-soft); color: var(--blue);
+    }
+    .gs-ico.gold { background: var(--gold-soft); color: #B48A14; }
+    .gs-ico.green { background: rgba(16,185,129,0.14); color: var(--success); }
+    .gs-text { min-width: 0; }
+    .gs-label { font-size: 0.67rem; color: var(--text-muted); display: block; }
+    .gs-val { font-size: 0.8rem; font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .field-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .field-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 8px 10px; border-radius: 11px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .fr-ico {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface-solid); border: 1px solid var(--border); color: var(--blue);
+    }
+    .fr-ico.gold { color: #B48A14; }
+    .fr-ico.green { color: var(--success); }
+    .fr-ico.red { color: var(--error); }
+    .fr-content { flex: 1; line-height: 1.7; font-size: 0.88rem; }
+    .fr-label { font-weight: 700; margin-left: 4px; color: var(--navy); }
+    [data-theme="dark"] .fr-label { color: var(--gold); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 11px; border-radius: 9px; font-weight: 600; font-size: 0.8rem;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0F1B33; }
+    .btn-secondary { background: var(--surface-solid); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.32); color: var(--error); }
+    .btn-sm { padding: 4px 8px; font-size: 0.74rem; border-radius: 8px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 99px; font-size: 0.69rem; font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .badge.ok { color: var(--success); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.1); }
+    .badge.info { color: var(--blue); border-color: rgba(37,99,235,0.35); background: rgba(37,99,235,0.1); }
+    .badge.gold { color: #B48A14; border-color: rgba(212,175,55,0.45); background: rgba(212,175,55,0.14); }
+
+    .res-item {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .res-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+    .res-title-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .res-ico-badge {
+      width: 32px; height: 32px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gold-soft); color: #B48A14; border: 1px solid rgba(212,175,55,0.32);
+    }
+    .res-ico-badge.blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(37,99,235,0.25); }
+
+    .input, select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border); outline: none;
+    }
+    .input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+    .switch-row:last-child { border-bottom: none; }
+    .switch { position: relative; width: 42px; height: 23px; background: rgba(154,165,190,0.35); border-radius: 99px; transition: 0.2s; flex-shrink: 0; }
+    .switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: 0.2s; }
+    .switch.on { background: var(--blue); }
+    .switch.on::after { transform: translateX(-19px); }
+
+    .flash-scene { perspective: 900px; height: 178px; cursor: pointer; margin: 10px 0; }
+    .flash-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
+    .flash-card.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; text-align: center; border: 1px solid rgba(212,175,55,0.4);
+      background: var(--surface-solid); box-shadow: var(--shadow);
+    }
+    .flash-back { transform: rotateY(180deg); background: linear-gradient(135deg, var(--navy), #1C2E5A); color: #fff; }
+
+    /* Tighter quiz options spacing */
+    .quiz-opt {
+      width: 100%; text-align: right; padding: 8px 11px; margin-bottom: 5px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid);
+      font-weight: 500; font-size: 0.87rem;
+    }
+    .quiz-opt:hover { border-color: var(--blue); }
+    .quiz-opt.correct { background: rgba(16,185,129,0.14); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: rgba(239,68,68,0.14); border-color: var(--error); color: var(--error); }
+
+    .suggestions {
+      margin-top: 6px; background: var(--surface-solid); color: var(--text);
+      border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow);
+      display: none; max-height: 210px; overflow-y: auto;
+    }
+    .suggestions.open { display: block; }
+    .sugg-item { padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.85rem; }
+    .sugg-item:hover { background: var(--blue-soft); }
+
+    .about-hero {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--navy) 0%, #1C2F5B 100%);
+      color: #fff; border-radius: 18px; padding: 20px;
+      border: 1px solid rgba(212,175,55,0.4);
+    }
+    .about-emblem {
+      width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0;
+      background: rgba(212,175,55,0.14); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; color: var(--gold);
+    }
+    .designer-box {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(15,27,51,0.04), rgba(212,175,55,0.12));
+      border: 1px solid rgba(212,175,55,0.35); border-radius: 14px; padding: 13px 15px;
+    }
+    .designer-emblem {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: var(--navy); color: var(--gold); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .dict-card {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .spell-ok { color: var(--success); font-weight: 700; }
+    .spell-err { color: var(--error); font-weight: 700; }
+
+    #toastBox { position: fixed; bottom: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 6px; width: min(92vw, 350px); pointer-events: none; }
+    .toast { background: var(--navy); color: #fff; padding: 9px 13px; border-radius: 10px; font-size: 0.81rem; border: 1px solid var(--gold); box-shadow: var(--shadow); }
+    .toast.ok { border-color: var(--success); }
+    .toast.err { border-color: var(--error); }
+    .empty { text-align: center; padding: 20px 10px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <!-- Header with Crowned Book & Compass Logo -->
+  <header class="app-header">
+    <div class="brand" onclick="nav('home')">
+      <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی واژه‌یار فارسی">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F3D97B"/>
+            <stop offset="55%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#9A7414"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="92" height="92" rx="24" fill="#0F1B33" stroke="url(#goldGrad)" stroke-width="3.5"/>
+        <path d="M50 18L56 26L66 22L63 32H37L34 22L44 26L50 18Z" fill="url(#goldGrad)"/>
+        <path d="M20 71V39C20 35 34 32 50 40C66 32 80 35 80 39V71C80 71 66 67 50 75C34 67 20 71 20 71Z" fill="#182A4D" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50 40V75" stroke="url(#goldGrad)" stroke-width="3"/>
+        <circle cx="50" cy="54" r="9" fill="#0F1B33" stroke="url(#goldGrad)" stroke-width="2.5"/>
+        <path d="M50 48L53 54L50 60L47 54Z" fill="#60A5FA"/>
+      </svg>
+      <div class="brand-info">
+        <h1>واژه‌یار فارسی</h1>
+        <span class="slogan">گنجینه هوشمند زبان، ادبیات و واژگان فارسی</span>
+        <span class="dev"><span class="dev-dot"></span>معمار و توسعه‌دهنده: جواد قیصری</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" title="جست‌وجو" onclick="nav('home'); document.getElementById('mainSearch').focus();" id="icoTopSearch"></button>
+      <button class="icon-btn" title="تغییر حالت شب و روز" onclick="toggleTheme()" id="icoTopTheme"></button>
+      <button class="icon-btn" title="درباره" onclick="nav('about')" id="icoTopAbout"></button>
+      <button class="icon-btn" title="تنظیمات" onclick="nav('settings')" id="icoTopSet"></button>
+    </div>
+  </header>
+
+  <!-- Desktop Nav -->
+  <nav class="desktop-nav" aria-label="منوی اصلی">
+    <button class="active" data-nav="home" onclick="nav('home')"><span id="dnHome"></span>خانه</button>
+    <button data-nav="dict" onclick="nav('dict')"><span id="dnDict"></span>واژه‌نامه جامع</button>
+    <button data-nav="results" onclick="nav('results')"><span id="dnResults"></span>نتایج</button>
+    <button data-nav="compare" onclick="nav('compare')"><span id="dnCompare"></span>مقایسه</button>
+    <button data-nav="tools" onclick="nav('tools')"><span id="dnTools"></span>ابزارها</button>
+    <button data-nav="learn" onclick="nav('learn')"><span id="dnLearn"></span>آموزش و آزمون</button>
+    <button data-nav="favorites" onclick="nav('favorites')"><span id="dnFav"></span>علاقه‌مندی‌ها</button>
+    <button data-nav="history" onclick="nav('history')"><span id="dnHist"></span>تاریخچه</button>
+    <button data-nav="about" onclick="nav('about')"><span id="dnAbout"></span>درباره</button>
+    <button data-nav="settings" onclick="nav('settings')"><span id="dnSet"></span>تنظیمات</button>
+  </nav>
+
+  <main>
+    <!-- 1. Home -->
+    <section class="page active" id="page-home">
+      <div class="search-hero">
+        <div class="search-hero-top">
+          <h2><span id="shIco"></span> جست‌وجوی هوشمند واژه</h2>
+          <span class="badge gold" id="lexCountBadge">واژه‌نامه فعال</span>
+        </div>
+        <div class="search-box">
+          <input id="mainSearch" type="text" placeholder="واژه را بنویسید... (مثلاً: دانش، آزادگی، سپهر، کتاب)" autocomplete="off" />
+          <button class="s-ico" id="btnClearSearch" title="پاک‌سازی" onclick="clearSearchInput()"></button>
+          <button class="s-ico" id="btnVoiceSearch" title="جست‌وجوی صوتی" onclick="startVoiceSearch()"></button>
+          <button class="btn-search" onclick="performSearch()"><span id="btnSearchIco"></span>جست‌وجو</button>
+        </div>
+        <div class="suggestions" id="liveSuggestions"></div>
+        <div class="search-options">
+          <button class="chip active" data-stype="exact" onclick="setSearchType('exact', this)">دقیق</button>
+          <button class="chip" data-stype="partial" onclick="setSearchType('partial', this)">جزئی</button>
+          <button class="chip" data-stype="syn" onclick="setSearchType('syn', this)">مترادف</button>
+          <button class="chip" data-stype="ant" onclick="setSearchType('ant', this)">متضاد</button>
+          <button class="chip" onclick="randomWord()">واژه تصادفی</button>
+        </div>
+      </div>
+
+      <!-- Compact Sample Strip (فقط چند تا نمونه، بدون عبارت «36 کلمه برگزیده») -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="t-ico gold" id="ctQuickIco"></span>نمونه واژه‌ها</h3>
+          <div class="word-pill-row" id="catFilters"></div>
+        </div>
+        <div class="word-pill-row" id="quickWordStrip"></div>
+        <div class="compact-drawer" id="quickSummaryBox"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h3 class="card-title" style="color:var(--gold);"><span class="t-ico gold" id="ctWotdIco"></span>واژه روز</h3>
+            <span class="badge gold">منتخب امروز</span>
+          </div>
+          <div id="wotdContent"></div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h3 class="card-title"><span class="t-ico" id="ctRecIco"></span>جست‌وجوهای اخیر</h3>
+            <button class="btn btn-secondary btn-sm" onclick="clearHistory()">پاک‌سازی</button>
+          </div>
+          <div class="word-pill-row" id="recentChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Comprehensive Dictionary (واژه‌نامه جامع شیک و مرتب) -->
+    <section class="page" id="page-dict">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="t-ico gold" id="ctDictIco"></span>واژه‌نامه جامع فارسی</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input class="input" id="dictFilter" placeholder="جست‌وجو در واژه‌ها..." style="width:170px;" oninput="renderDictionary()" />
+            <select id="dictCatSelect" style="width:130px;" onchange="renderDictionary()">
+              <option value="همه">همه حوزه‌ها</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('addWordForm').classList.toggle('show')">+ افزودن واژه</button>
+          </div>
+        </div>
+        <div class="compact-drawer" id="addWordForm" style="margin-bottom:12px;">
+          <div class="grid-2" style="gap:8px;">
+            <input class="input" id="newWord" placeholder="واژه جدید..." />
+            <input class="input" id="newPos" placeholder="نوع (مثلاً: اسم، صفت، فعل)" />
+            <input class="input" id="newMeaning" placeholder="معنی دقیق واژه..." />
+            <input class="input" id="newSyn" placeholder="مترادف‌ها (با ویرگول جدا کنید)" />
+            <input class="input" id="newAnt" placeholder="متضادها (اختیاری)" />
+            <input class="input" id="newExample" placeholder="مثال کاربردی (اختیاری)" />
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button class="btn btn-gold btn-sm" onclick="addCustomWord()">ثبت در واژه‌نامه</button>
+            <button class="btn btn-danger btn-sm" onclick="document.getElementById('addWordForm').classList.remove('show')">انصراف</button>
+          </div>
+        </div>
+        <div class="dict-grid" id="dictGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Search Results -->
+    <section class="page" id="page-results">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="t-ico" id="ctResIco"></span>نتایج: <span id="resQueryTitle" style="color:var(--blue);">—</span></h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="toggleFavorite(currentQuery)">ذخیره</button>
+            <button class="btn btn-danger btn-sm" onclick="closeSearchResults()">بستن نتیجه</button>
+          </div>
+        </div>
+        <div id="activeResultChips" class="word-pill-row" style="margin-bottom:8px;"></div>
+        <div id="resultsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. Compare -->
+    <section class="page" id="page-compare">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="t-ico" id="ctCmpIco"></span>مقایسه تطبیقی واژه‌ها</h2>
+          <span class="badge info">تحلیل سه‌وجهی</span>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+          <input class="input" id="compareInput" placeholder="واژه را وارد کنید..." style="flex:1; min-width:180px;" />
+          <button class="btn btn-primary" onclick="runCompare()">مقایسه</button>
+          <button class="btn btn-secondary" onclick="clearField('compareInput','compareResults','واژه‌ای برای مقایسه وارد کنید.')">پاک کردن</button>
+        </div>
+        <div class="grid-3" id="compareResults">
+          <div class="empty">واژه‌ای برای مقایسه معنایی، مترادف و ساختار وارد کنید.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tools (هر بخش دکمه پاک کردن متن قبلی دارد + غلط‌یاب املایی + ضرب‌المثل‌یاب) -->
+    <section class="page" id="page-tools">
+      <div class="grid-2">
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico" id="ctSynIco"></span>مترادف‌یاب و متضادیاب</h3>
+          <div style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+            <input class="input" id="synAntInput" placeholder="دانش، آزادگی، سپهر، صلح..." style="flex:1; min-width:130px;" />
+            <button class="btn btn-primary btn-sm" onclick="findSynAnt()">یافتن</button>
+            <button class="btn btn-danger btn-sm" onclick="clearField('synAntInput','synAntOutput','مترادف‌ها و متضادهای دقیق واژه را ببینید.')">پاک کردن</button>
+          </div>
+          <div id="synAntOutput" class="muted">مترادف‌ها و متضادهای دقیق واژه را ببینید.</div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico gold" id="ctMorphIco"></span>وندشناسی و تحلیل ساختار</h3>
+          <div style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+            <input class="input" id="morphInput" placeholder="ناآگاهی، دانشمند، بی‌نیاز..." style="flex:1; min-width:130px;" />
+            <button class="btn btn-primary btn-sm" onclick="analyzeMorphology()">تحلیل</button>
+            <button class="btn btn-danger btn-sm" onclick="clearField('morphInput','morphOutput','تشخیص پیشوند، پسوند و تعداد حروف.')">پاک کردن</button>
+          </div>
+          <div id="morphOutput" class="muted">تشخیص پیشوند، پسوند و تعداد حروف.</div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico" id="ctSpellIco"></span>بررسی غلط‌های املایی و نگارشی</h3>
+          <textarea class="input" id="spellInput" rows="2" placeholder="مثلاً: در این موقعیت استثنایی، با طمانینه و مسولیت تصمیم گرفت..."></textarea>
+          <div style="display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="checkSpelling()">بررسی املا</button>
+            <button class="btn btn-gold btn-sm" onclick="fixSpelling()">اصلاح خودکار</button>
+            <button class="btn btn-danger btn-sm" onclick="clearField('spellInput','spellOutput','')">پاک کردن</button>
+          </div>
+          <div id="spellOutput" class="muted" style="margin-top:7px;"></div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico gold" id="ctTextIco"></span>آمارگر متن و یکسان‌ساز</h3>
+          <textarea class="input" id="textToolInput" rows="2" placeholder="متن فارسی خود را اینجا بنویسید..."></textarea>
+          <div style="display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="analyzeText()">آمار متن</button>
+            <button class="btn btn-gold btn-sm" onclick="normalizeTextTool()">اصلاح ي/ك و ارقام</button>
+            <button class="btn btn-danger btn-sm" onclick="clearField('textToolInput','textToolOutput','')">پاک کردن</button>
+          </div>
+          <div id="textToolOutput" class="muted" style="margin-top:7px;"></div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico gold" id="ctRhymeIco"></span>قافیه‌سنج</h3>
+          <div style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+            <input class="input" id="rhymeInput" placeholder="مثلاً: دانا، زیبا، فردا..." style="flex:1; min-width:130px;" />
+            <button class="btn btn-primary btn-sm" onclick="checkRhyme()">بررسی</button>
+            <button class="btn btn-danger btn-sm" onclick="clearField('rhymeInput','rhymeOutput','بررسی حروف پایانی و هم‌قافیه‌ها.')">پاک کردن</button>
+          </div>
+          <div id="rhymeOutput" class="muted">بررسی حروف پایانی و هم‌قافیه‌ها.</div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico" id="ctProvAskIco"></span>معنی‌یاب ضرب‌المثل</h3>
+          <div style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+            <input class="input" id="provAskInput" placeholder="یک ضرب‌المثل بنویسید تا معنی شود..." style="flex:1; min-width:140px;" />
+            <button class="btn btn-primary btn-sm" onclick="explainProverb()">معنی کن</button>
+            <button class="btn btn-danger btn-sm" onclick="clearField('provAskInput','provAskOutput','ضرب‌المثل را بنویسید یا از گنجینه زیر انتخاب کنید.')">پاک کردن</button>
+          </div>
+          <div id="provAskOutput" class="muted">ضرب‌المثل را بنویسید یا از گنجینه زیر انتخاب کنید.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="card-header">
+          <h3 class="card-title"><span class="t-ico gold" id="ctProvIco"></span>گنجینه فراوان ضرب‌المثل‌های فارسی</h3>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <input class="input" id="proverbSearch" placeholder="جست‌وجو در ضرب‌المثل‌ها..." style="width:210px;" oninput="renderProverbs()" />
+            <button class="btn btn-danger btn-sm" onclick="document.getElementById('proverbSearch').value=''; renderProverbs();">پاک کردن</button>
+          </div>
+        </div>
+        <div id="proverbList"></div>
+      </div>
+    </section>
+
+    <!-- 6. Quiz & 3D Flashcards (حیطه گسترده‌تر آزمون) -->
+    <section class="page" id="page-learn">
+      <div class="grid-2">
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h2 class="card-title"><span class="t-ico gold" id="ctFlashIco"></span>فلش‌کارت واژگان</h2>
+            <span class="badge gold">کلیک برای چرخش</span>
+          </div>
+          <div class="flash-scene" onclick="this.querySelector('.flash-card').classList.toggle('flipped')">
+            <div class="flash-card" id="flashCard">
+              <div class="flash-face">
+                <h3 style="margin:0; font-size:1.7rem; color:var(--blue);" id="fcWord">دانش</h3>
+                <span class="muted" id="fcPos">اسم</span>
+              </div>
+              <div class="flash-face flash-back">
+                <div style="font-size:0.94rem; line-height:1.75;" id="fcMeaning">آگاهی و علم</div>
+                <small style="color:var(--gold); margin-top:7px;" id="fcSyn">مترادف: علم، معرفت</small>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn btn-secondary btn-sm" onclick="moveFlash(-1)">قبلی</button>
+            <span class="muted" id="fcCounter">1 / 1</span>
+            <button class="btn btn-primary btn-sm" onclick="moveFlash(1)">بعدی</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="card-header">
+            <h2 class="card-title"><span class="t-ico" id="ctQuizIco"></span>آزمون جامع واژگان</h2>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button class="chip-light active" onclick="startQuiz('meaning', this)">معنی</button>
+              <button class="chip-light" onclick="startQuiz('syn', this)">مترادف</button>
+              <button class="chip-light" onclick="startQuiz('ant', this)">متضاد</button>
+              <button class="chip-light" onclick="startQuiz('spell', this)">املا</button>
+            </div>
+          </div>
+          <div id="quizArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Favorites -->
+    <section class="page" id="page-favorites">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="t-ico gold" id="ctFavIco"></span>علاقه‌مندی‌ها</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="exportFavorites()">خروجی</button>
+            <button class="btn btn-danger btn-sm" onclick="clearFavorites()">پاک‌سازی</button>
+          </div>
+        </div>
+        <div id="favoritesList"></div>
+      </div>
+    </section>
+
+    <!-- 8. History -->
+    <section class="page" id="page-history">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="t-ico" id="ctHistIco"></span>تاریخچه جست‌وجو</h2>
+          <button class="btn btn-danger btn-sm" onclick="clearHistory()">پاک‌سازی همه</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- 9. About (توضیح زیبا درباره برنامه، امکانات و طراح — بدون تمرکز بر سه‌بعدی یا مخفف) -->
+    <section class="page" id="page-about">
+      <div class="about-hero" style="margin-bottom:14px;">
+        <div class="about-emblem" id="aboutEmblem"></div>
+        <div>
+          <h2 style="margin:0 0 4px; font-size:1.3rem; font-weight:800;">واژه‌یار فارسی (VAZHEYAR)</h2>
+          <div style="color:#E8CF78; font-weight:600; margin-bottom:5px;">گنجینه هوشمند زبان، ادبیات و واژگان فارسی</div>
+          <div style="font-size:0.85rem; color:rgba(255,255,255,0.88);">
+            طراح و توسعه‌دهنده: <strong>جواد قیصری</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico gold" id="ctAbt1"></span>درباره برنامه</h3>
+          <p class="muted" style="line-height:1.95; margin:0; font-size:0.89rem;">
+            واژه‌یار فارسی با هدف گردآوری ابزارهای کاربردی زبان و ادب فارسی در یک محیط یکپارچه، آرام و خوانا ساخته شده است. این سامانه به نویسندگان، دانش‌آموزان، دانشجویان و علاقه‌مندان ادبیات کمک می‌کند تا معانی دقیق، مترادف و متضاد، غلط‌های املایی، ضرب‌المثل‌ها و آزمون‌های واژگانی را بدون شلوغی و در هر لحظه در اختیار داشته باشند.
+          </p>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico" id="ctAbt2"></span>امکانات و طراح</h3>
+          <div class="field-grid" id="aboutFeatures"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Settings -->
+    <section class="page" id="page-settings">
+      <div class="grid-2">
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico" id="ctSet1"></span>تنظیمات نمایش</h3>
+          <div class="switch-row">
+            <span>حالت شب (تاریک) / روز (روشن)</span>
+            <button class="switch" id="swTheme" onclick="toggleTheme()"></button>
+          </div>
+          <div class="switch-row">
+            <span>کنتراست بالا (خوانایی بیشتر)</span>
+            <button class="switch" id="swContrast" onclick="toggleContrast()"></button>
+          </div>
+          <div class="switch-row">
+            <span>اندازه متن</span>
+            <select id="selFont" style="width:120px;" onchange="setFontScale(this.value)">
+              <option value="0.92">کوچک</option>
+              <option value="1" selected>معمولی</option>
+              <option value="1.12">بزرگ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico gold" id="ctSet2"></span>مدیریت داده‌ها</h3>
+          <div class="switch-row">
+            <span>خروجی پشتیبان (JSON)</span>
+            <button class="btn btn-primary btn-sm" onclick="exportBackup()">دانلود</button>
+          </div>
+          <div class="switch-row">
+            <span>پاک‌سازی حافظه موقت</span>
+            <button class="btn btn-secondary btn-sm" onclick="clearCache()">پاک‌سازی کش</button>
+          </div>
+          <div class="switch-row">
+            <span>بازنشانی کامل تنظیمات</span>
+            <button class="btn btn-danger btn-sm" onclick="resetSettings()">بازنشانی</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="designer-box">
+          <div class="designer-emblem" id="designerEmblem"></div>
+          <div>
+            <div style="font-weight:800; font-size:1.04rem;">جواد قیصری</div>
+            <div class="muted">طراح و توسعه‌دهنده واژه‌یار فارسی (VAZHEYAR · v4.0)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-nav="home" onclick="nav('home')"><span id="iHome"></span><span>خانه</span></button>
+    <button class="bnav-btn" data-nav="dict" onclick="nav('dict')"><span id="iDict"></span><span>واژه‌نامه</span></button>
+    <button class="bnav-btn" data-nav="tools" onclick="nav('tools')"><span id="iTools"></span><span>ابزارها</span></button>
+    <button class="bnav-btn" data-nav="learn" onclick="nav('learn')"><span id="iLearn"></span><span>آزمون</span></button>
+    <button class="bnav-btn" data-nav="about" onclick="nav('about')"><span id="iAbout"></span><span>درباره</span></button>
+    <button class="bnav-btn" data-nav="settings" onclick="nav('settings')"><span id="iSet"></span><span>تنظیمات</span></button>
+  </nav>
+
+  <div id="toastBox"></div>
+
+  <script>
+    const ICONS = {
+      search: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>`,
+      sun: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor" opacity="0.24"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>`,
+      moon: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" opacity="0.24"/></svg>`,
+      settings: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+      home: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      learn: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+      compare: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>`,
+      tag: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>`,
+      quote: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/></svg>`,
+      syn: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>`,
+      ant: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`,
+      root: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V14M12 14l-5 5M12 14l5 5"/></svg>`,
+      ruler: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M12 8l2 2M9 11l2 2"/></svg>`,
+      spark: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>`,
+      info: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1" fill="currentColor"/><path d="M12 11.5V16"/></svg>`,
+      award: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13L7 22l5-2.5L17 22l-1.5-9"/></svg>`,
+      mic: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>`,
+      close: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      check: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>`
+    };
+
+    const LOCAL_LEXICON = [
+      { word: 'دانش', cat: 'علم و اندیشه', pron: 'dāneš', pos: 'اسم', root: 'دانستن', meaning: 'آگاهی، علم، شناخت و معرفتی که از راه پژوهش و آموزش به دست می‌آید.', example: 'دانش و خرد چراغ راه انسان است.', synonyms: ['علم', 'معرفت', 'آگاهی', 'خرد'], antonyms: ['نادانی', 'جهل'] },
+      { word: 'آزادگی', cat: 'اخلاق و ادب', pron: 'āzādegi', pos: 'اسم مصدر', root: 'آزاده', meaning: 'بزرگواری، مناعت طبع و پایبندی به کرامت انسانی.', example: 'آزادگی از والاترین فضیلت‌های اخلاقی است.', synonyms: ['حریت', 'بزرگواری', 'جوانمردی'], antonyms: ['بردگی', 'پستی'] },
+      { word: 'سپهر', cat: 'طبیعت و هستی', pron: 'sepehr', pos: 'اسم', root: 'فارسی میانه', meaning: 'آسمان، فلک و گنبد نیلی.', example: 'در زیر این سپهر بلند، نام نیک ماندگار است.', synonyms: ['آسمان', 'فلک', 'چرخ'], antonyms: ['زمین', 'خاک'] },
+      { word: 'پژوهش', cat: 'علم و اندیشه', pron: 'pažuheš', pos: 'اسم', root: 'پژوهیدن', meaning: 'جست‌وجو و بررسی علمی و دقیق برای کشف حقیقت.', example: 'این اثر نتیجه سال‌ها پژوهش است.', synonyms: ['تحقیق', 'کاوش', 'بررسی'], antonyms: ['تقلید', 'غفلت'] },
+      { word: 'زیبایی', cat: 'اخلاق و ادب', pron: 'zibāyi', pos: 'اسم مصدر', root: 'زیبا', meaning: 'هماهنگی، لطافت و حسن ظاهر یا باطن.', example: 'زیبایی خط فارسی در جهان شناخته شده است.', synonyms: ['حسن', 'جمال', 'لطافت'], antonyms: ['زشتی', 'نازیبایی'] },
+      { word: 'صلح', cat: 'اخلاق و ادب', pron: 'solh', pos: 'اسم', root: 'عربی', meaning: 'آشتی، دوستی، آرامش و نبود جنگ.', example: 'صلح پایدار بر پایه عدالت است.', synonyms: ['آشتی', 'آرامش', 'مسالمت'], antonyms: ['جنگ', 'ستیز'] },
+      { word: 'خرد', cat: 'علم و اندیشه', pron: 'xerad', pos: 'اسم', root: 'فارسی میانه', meaning: 'عقل، هوشمندی و تمیز نیک از بد.', example: 'به نام خداوند جان و خرد.', synonyms: ['عقل', 'فرزانگی', 'درایت'], antonyms: ['نادانی', 'سفاهت'] },
+      { word: 'فرهنگ', cat: 'اخلاق و ادب', pron: 'farhang', pos: 'اسم', root: 'فارسی میانه', meaning: 'مجموعه دانش‌ها، آداب، هنر و ارزش‌های مشترک یک جامعه.', example: 'فرهنگ غنی ایران در شعر و ادب تجلی دارد.', synonyms: ['تمدن', 'ادب', 'دانش'], antonyms: ['بی‌فرهنگی', 'جهل'] },
+      { word: 'آرش', cat: 'تاریخی و حماسی', pron: 'āraš', pos: 'اسم خاص', root: 'اوستایی', meaning: 'کمانگیر نامدار اساطیری ایران و نماد فداکاری.', example: 'داستان آرش کمانگیر یادآور جان‌فشانی است.', synonyms: ['کمانگیر'], antonyms: [] },
+      { word: 'بهار', cat: 'طبیعت و هستی', pron: 'bahār', pos: 'اسم', root: 'فارسی باستان', meaning: 'نخستین فصل سال و زمان رویش و شکوفایی طبیعت.', example: 'با آمدن بهار، دشت‌ها پر از گل می‌شود.', synonyms: ['نوبهار', 'ربیع'], antonyms: ['پاییز', 'زمستان'] },
+      { word: 'امید', cat: 'اخلاق و ادب', pron: 'omid', pos: 'اسم', root: 'فارسی میانه', meaning: 'آرزومندی به آینده نیک و باور به بهبود اوضاع.', example: 'امید نیروی حرکت انسان در سختی‌هاست.', synonyms: ['آرزو', 'رجا', 'چشم‌داشت'], antonyms: ['ناامیدی', 'یأس'] },
+      { word: 'کتاب', cat: 'علم و اندیشه', pron: 'ketāb', pos: 'اسم', root: 'عربی', meaning: 'مجموعه برگ‌های نوشته‌شده یا چاپ‌شده برای خواندن و آموزش.', example: 'کتاب بهترین دوست انسان در تنهایی است.', synonyms: ['دفتر', 'اثر', 'نسک'], antonyms: [] },
+      { word: 'هنر', cat: 'اخلاق و ادب', pron: 'honar', pos: 'اسم', root: 'فارسی میانه', meaning: 'توانایی آفرینش زیبایی، مهارت و خلاقیت در بیان احساس.', example: 'هنر نزد ایرانیان است و بس.', synonyms: ['فضیلت', 'مهارت', 'خلاقیت'], antonyms: ['بی‌هنری'] },
+      { word: 'دادگری', cat: 'اخلاق و ادب', pron: 'dādgari', pos: 'اسم مصدر', root: 'دادگر', meaning: 'عدالت‌ورزی، انصاف و پاسداشت حق هر کس.', example: 'دادگری پایه استواری یک جامعه است.', synonyms: ['عدالت', 'انصاف', 'داد'], antonyms: ['ستم', 'بیداد'] },
+      { word: 'شکیبایی', cat: 'اخلاق و ادب', pron: 'šakibāyi', pos: 'اسم مصدر', root: 'شکیبا', meaning: 'صبر، بردباری و پایداری در برابر دشواری‌ها.', example: 'با شکیبایی و تلاش می‌توان به هدف رسید.', synonyms: ['صبر', 'بردباری', 'تحمل'], antonyms: ['بی‌تابی', 'شتاب‌زدگی'] },
+      { word: 'همدلی', cat: 'اخلاق و ادب', pron: 'hamdeli', pos: 'اسم مصدر', root: 'همدل', meaning: 'درک احساس دیگران و همراهی صمیمانه با آن‌ها.', example: 'همدلی فاصله میان دل‌ها را از میان می‌برد.', synonyms: ['همراهی', 'مهربانی', 'اتحاد'], antonyms: ['بی‌تفاوتی', 'نفاق'] },
+      { word: 'پویایی', cat: 'علم و اندیشه', pron: 'puyāyi', pos: 'اسم مصدر', root: 'پویا', meaning: 'تحرک، سرزندگی و تلاش مستمر برای پیشرفت.', example: 'پویایی زبان فارسی راز ماندگاری آن است.', synonyms: ['تحرک', 'تلاش', 'پیشرفت'], antonyms: ['رکود', 'ایستایی'] },
+      { word: 'تابش', cat: 'طبیعت و هستی', pron: 'tābeš', pos: 'اسم مصدر', root: 'تابیدن', meaning: 'پرتوافکنی، درخشش و نور دادن خورشید یا ماه.', example: 'تابش آفتاب صبحگاهی گرما می‌بخشد.', synonyms: ['درخشش', 'فروغ', 'پرتو'], antonyms: ['تاریکی', 'ظلمت'] },
+      { word: 'سفر', cat: 'روزمره', pron: 'safar', pos: 'اسم', root: 'عربی', meaning: 'رفتن از جایی به جای دیگر برای دیدار، گردش یا دانش‌آموزی.', example: 'بسیار سفر باید تا پخته شود خامی.', synonyms: ['سیاحت', 'مسافرت', 'رهسپاری'], antonyms: ['اقامت', 'سکون'] },
+      { word: 'آرامش', cat: 'اخلاق و ادب', pron: 'ārāmeš', pos: 'اسم مصدر', root: 'آرامیدن', meaning: 'آسودگی خاطر، سکون و نبود اضطراب و نگرانی.', example: 'خواندن شعر حافظ آرامش‌بخش است.', synonyms: ['آسایش', 'سکون', 'طمأنینه'], antonyms: ['اضطراب', 'آشوب'] },
+      { word: 'بینش', cat: 'علم و اندیشه', pron: 'bineš', pos: 'اسم', root: 'دیدن', meaning: 'درک ژرف، هوشمندی و نگاه درست به واقعیت‌ها.', example: 'بینش دقیق کلید تصمیم‌گیری درست است.', synonyms: ['بصیرت', 'درایت', 'آگاهی'], antonyms: ['کوته‌بینی', 'غفلت'] },
+      { word: 'سرو', cat: 'طبیعت و هستی', pron: 'sarv', pos: 'اسم', root: 'فارسی میانه', meaning: 'درخت همیشه‌سبز و بلندقامت، نماد آزادگی در ادب فارسی.', example: 'سرو در شعر فارسی استعاره از قامت بلند است.', synonyms: ['کاج'], antonyms: [] },
+      { word: 'دریا', cat: 'طبیعت و هستی', pron: 'daryā', pos: 'اسم', root: 'فارسی باستان', meaning: 'پهنه بزرگ آب شور و نماد وسعت و ژرفا.', example: 'دلش چون دریا بخشنده و آرام بود.', synonyms: ['بحر', 'اقیانوس'], antonyms: ['خشکی', 'کویر'] },
+      { word: 'ستاره', cat: 'طبیعت و هستی', pron: 'setāre', pos: 'اسم', root: 'فارسی باستان', meaning: 'جرم آسمانی درخشان که در شب می‌درخشد.', example: 'آسمان کویر پر از ستاره‌های درخشان است.', synonyms: ['اختر', 'کوکب', 'نجم'], antonyms: [] },
+      { word: 'گفت‌وگو', cat: 'روزمره', pron: 'goft-o-gu', pos: 'اسم مرکب', root: 'گفتن', meaning: 'تبادل نظر و سخن میان دو یا چند نفر.', example: 'گفت‌وگوی سازنده راه‌حل اختلاف است.', synonyms: ['مذاکره', 'صحبت', 'محاوره'], antonyms: ['سکوت'] },
+      { word: 'میهن', cat: 'تاریخی و حماسی', pron: 'mihan', pos: 'اسم', root: 'فارسی میانه', meaning: 'سرزمین پدری، وطن و خانه مشترک یک ملت.', example: 'عشق به میهن در دل هر ایرانی زنده است.', synonyms: ['وطن', 'سرزمین', 'بوم'], antonyms: ['غربت'] },
+      { word: 'فروغ', cat: 'طبیعت و هستی', pron: 'foruγ', pos: 'اسم', root: 'فارسی میانه', meaning: 'نور، روشنایی، درخشش و پرتو.', example: 'فروغ دانش تاریکی جهل را می‌زداید.', synonyms: ['روشنایی', 'نور', 'پرتو'], antonyms: ['تاریکی', 'ظلمت'] },
+      { word: 'اندیشه', cat: 'علم و اندیشه', pron: 'andiše', pos: 'اسم', root: 'اندیشیدن', meaning: 'فکر، تأمل، نظر و فعالیت ذهنی انسان.', example: 'اندیشه نیک سرچشمه گفتار و کردار نیک است.', synonyms: ['فکر', 'تأمل', 'تفکر'], antonyms: ['غفلت'] },
+      { word: 'مهربانی', cat: 'اخلاق و ادب', pron: 'mehrbāni', pos: 'اسم مصدر', root: 'مهربان', meaning: 'نیک‌خواهی، دلسوزی و رفتار همراه با محبت.', example: 'مهربانی زیباترین زبان مشترک انسان‌هاست.', synonyms: ['محبت', 'عطوفت', 'شفقت'], antonyms: ['سنگدلی', 'خشونت'] },
+      { word: 'پایداری', cat: 'تاریخی و حماسی', pron: 'pāydāri', pos: 'اسم مصدر', root: 'پایدار', meaning: 'استقامت، دوام و ایستادگی در راه هدف.', example: 'پایداری رمز موفقیت در کارهای بزرگ است.', synonyms: ['استقامت', 'ثبات', 'دوام'], antonyms: ['سستی', 'تزلزل'] },
+      { word: 'راستی', cat: 'اخلاق و ادب', pron: 'rāsti', pos: 'اسم مصدر', root: 'راست', meaning: 'درستی، صداقت و پرهیز از دروغ.', example: 'راستی و درستی مایه اعتماد است.', synonyms: ['صداقت', 'درستی', 'حقیقت'], antonyms: ['دروغ', 'ناراستی'] },
+      { word: 'نوروز', cat: 'تاریخی و حماسی', pron: 'nowruz', pos: 'اسم خاص', root: 'فارسی میانه', meaning: 'آغاز سال نو ایرانی و جشن باستانی بهار.', example: 'نوروز نماد نو شدن طبیعت و دل‌هاست.', synonyms: ['سال نو', 'عید بهار'], antonyms: [] },
+      { word: 'آفتاب', cat: 'طبیعت و هستی', pron: 'āftāb', pos: 'اسم', root: 'فارسی میانه', meaning: 'خورشید و پرتو گرمابخش آن.', example: 'آفتاب حقیقت پشت ابر نمی‌ماند.', synonyms: ['خورشید', 'مهر', 'شمس'], antonyms: ['سایه', 'تاریکی'] },
+      { word: 'سخن', cat: 'اخلاق و ادب', pron: 'soxan', pos: 'اسم', root: 'فارسی میانه', meaning: 'گفتار، کلام و بیان اندیشه با واژگان.', example: 'سخن درست از دل برآید و بر دل نشیند.', synonyms: ['کلام', 'گفتار', 'قول'], antonyms: ['سکوت'] },
+      { word: 'بخشش', cat: 'اخلاق و ادب', pron: 'baxšeš', pos: 'اسم مصدر', root: 'بخشیدن', meaning: 'گذشت از خطای دیگران و گشاده‌دستی.', example: 'بخشش نشانه بزرگی روح است.', synonyms: ['گذشت', 'کرم', 'سخاوت'], antonyms: ['کینه', 'بخل'] },
+      { word: 'آفرینش', cat: 'طبیعت و هستی', pron: 'āfarineš', pos: 'اسم مصدر', root: 'آفریدن', meaning: 'خلقت، پیدایش و ایجاد جهان هستی.', example: 'نظم آفرینش شگفت‌انگیز است.', synonyms: ['خلقت', 'تکوین', 'ایجاد'], antonyms: ['نابودی'] }
+    ];
+
+    const PROVERBS = [
+      { text: 'آب در کوزه و ما تشنه‌لبان می‌گردیم', meaning: 'چیزی که دنبالش هستیم در دسترس ماست اما از آن غافلیم.', tag: 'ادبی' },
+      { text: 'از کوزه همان برون تراود که در اوست', meaning: 'هر کس بر پایه شخصیت و درون خود رفتار می‌کند.', tag: 'پندآموز' },
+      { text: 'جوینده یابنده است', meaning: 'با پشتکار سرانجام به هدف می‌رسی.', tag: 'رایج' },
+      { text: 'سالی که نکوست از بهارش پیداست', meaning: 'آغاز خوب نشانه فرجام نیک است.', tag: 'رایج' },
+      { text: 'پایان شب سیه سپید است', meaning: 'پس از هر سختی و تاریکی، گشایش و روشنی می‌آید.', tag: 'امیدبخش' },
+      { text: 'نابرده رنج گنج میسر نمی‌شود', meaning: 'بدون تلاش و کوشش نمی‌توان به دستاورد بزرگ رسید.', tag: 'پندآموز' },
+      { text: 'تواضع سر رفعت افرازدت', meaning: 'فروتنی مقام و ارزش انسان را بالا می‌برد.', tag: 'ادبی' },
+      { text: 'چو فردا شود فکر فردا کنیم', meaning: 'بیهوده برای آینده دور نگران نباشیم و بر امروز تمرکز کنیم.', tag: 'رایج' },
+      { text: 'دوست آن است که گیرد دست دوست', meaning: 'دوست واقعی در سختی‌ها کنار انسان می‌ماند.', tag: 'ادبی' },
+      { text: 'بسیار سفر باید تا پخته شود خامی', meaning: 'تجربه و دیدن جهان انسان را آگاه‌تر و پخته‌تر می‌کند.', tag: 'ادبی' },
+      { text: 'از ماست که بر ماست', meaning: 'نتیجه بسیاری از مشکلات ما به رفتار و انتخاب خودمان برمی‌گردد.', tag: 'رایج' },
+      { text: 'کوه به کوه نمی‌رسد اما آدم به آدم می‌رسد', meaning: 'روزگاری ممکن است دوباره با فردی روبه‌رو شویم؛ پس خوش‌رفتار باشیم.', tag: 'پندآموز' },
+      { text: 'درخت هر چه پربارتر، افتاده‌تر', meaning: 'انسان دانشمند و بزرگوار فروتن‌تر است.', tag: 'ادبی' },
+      { text: 'علاج واقعه قبل از وقوع باید کرد', meaning: 'باید پیش از بروز بحران، تدبیر و پیشگیری کرد.', tag: 'حکمت‌آمیز' },
+      { text: 'قطره قطره جمع گردد وانگهی دریا شود', meaning: 'اندوخته‌های کوچک و پیوسته به دستاورد بزرگ می‌انجامد.', tag: 'رایج' },
+      { text: 'همسایه به از فامیل دور است', meaning: 'در زمان نیاز، همسایه نزدیک زودتر می‌تواند کمک کند.', tag: 'رایج' },
+      { text: 'کار نیکو کردن از پر کردن است', meaning: 'مهارت و زیبایی کار با تمرین مداوم به دست می‌آید.', tag: 'پندآموز' },
+      { text: 'آشپز که دو تا شد آش یا شور می‌شود یا بی‌نمک', meaning: 'پراکندگی مدیریت و تصمیم‌گیری هماهنگ‌نشده کار را خراب می‌کند.', tag: 'رایج' }
+    ];
+
+    const SPELL_FIXES = [
+      { wrong: 'مسولیت', right: 'مسئولیت' },
+      { wrong: 'مسول', right: 'مسئول' },
+      { wrong: 'مسئله', right: 'مسئله' },
+      { wrong: 'مسله', right: 'مسئله' },
+      { wrong: 'طمانینه', right: 'طمأنینه' },
+      { wrong: 'اطمینان', right: 'اطمینان' },
+      { wrong: 'موقیت', right: 'موقعیت' },
+      { wrong: 'موقعیت', right: 'موقعیت' },
+      { wrong: 'تلفظ', right: 'تلفظ' },
+      { wrong: 'غلت', right: 'غلط' },
+      { wrong: 'اطلاعت', right: 'اطلاعات' },
+      { wrong: 'پیشنهادات', right: 'پیشنهادها' },
+      { wrong: 'امکاناتات', right: 'امکانات' },
+      { wrong: 'اطلاعاتات', right: 'اطلاعات' },
+      { wrong: 'باشگاهها', right: 'باشگاه‌ها' },
+      { wrong: 'کتابها', right: 'کتاب‌ها' },
+      { wrong: 'میخواهم', right: 'می‌خواهم' },
+      { wrong: 'میتوانم', right: 'می‌توانم' },
+      { wrong: 'میشود', right: 'می‌شود' },
+      { wrong: 'میکند', right: 'می‌کند' },
+      { wrong: 'میگوید', right: 'می‌گوید' },
+      { wrong: 'میرود', right: 'می‌رود' },
+      { wrong: 'نمیدانم', right: 'نمی‌دانم' },
+      { wrong: 'نمیتوانم', right: 'نمی‌توانم' },
+      { wrong: 'نمیخواهم', right: 'نمی‌خواهم' },
+      { wrong: 'انشالله', right: 'إن‌شاءالله' },
+      { wrong: 'بهرحال', right: 'به‌هرحال' },
+      { wrong: 'بعنوان', right: 'به‌عنوان' },
+      { wrong: 'درباره ی', right: 'درباره‌ی' },
+      { wrong: 'خانه ی', right: 'خانه‌ی' }
+    ];
+
+    const LS_KEY = 'vazheyar_v4_settings';
+    let settings = { theme: 'light', fontScale: 1, highContrast: false, ...(JSON.parse(localStorage.getItem(LS_KEY) || '{}')) };
+    let currentQuery = '', searchType = 'exact', activeCat = 'همه', activeTabs = [], flashIdx = 0;
+
+    function saveSettings() { try { localStorage.setItem(LS_KEY, JSON.stringify(settings)); } catch {} }
+    function cleanWikiText(txt) {
+      if (!txt) return '';
+      return txt.replace(/^=+\s*(.*?)\s*=+$/gm, '$1:').replace(/={2,}/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    function getWikiSectionMeta(title) {
+      const t = title || '';
+      if (/صفت/.test(t)) return { ico: ICONS.spark, cls: 'gold' };
+      if (/اسم/.test(t)) return { ico: ICONS.tag, cls: '' };
+      if (/گویش|تلفظ|آوا/.test(t)) return { ico: ICONS.mic, cls: 'green' };
+      if (/فعل/.test(t)) return { ico: ICONS.root, cls: '' };
+      if (/مترادف|هم‌معنی|هممعنی/.test(t)) return { ico: ICONS.syn, cls: 'green' };
+      if (/متضاد|مخالف/.test(t)) return { ico: ICONS.ant, cls: 'red' };
+      if (/ریشه|اتیمولوژی/.test(t)) return { ico: ICONS.root, cls: 'gold' };
+      if (/مثال|کاربرد|نمونه/.test(t)) return { ico: ICONS.quote, cls: 'gold' };
+      if (/ترجمه|برگردان/.test(t)) return { ico: ICONS.book, cls: '' };
+      if (/قید|حرف|ضمیر/.test(t)) return { ico: ICONS.ruler, cls: '' };
+      return { ico: ICONS.info, cls: '' };
+    }
+
+    function formatWikiSectionsHTML(rawText) {
+      if (!rawText) return '';
+      const lines = rawText.replace(/\r/g, '').split('\n');
+      const sections = [];
+      let currentTitle = 'توضیحات';
+      let currentBody = [];
+
+      const flush = () => {
+        const body = currentBody.join('\n').trim();
+        if (body) sections.push({ title: currentTitle, body });
+        currentBody = [];
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        const hMatch = line.match(/^=+\s*(.*?)\s*=+$/);
+        if (hMatch) {
+          flush();
+          currentTitle = hMatch[1].replace(/={1,}/g, '').trim() || 'توضیحات';
+        } else {
+          const cleanLine = line.replace(/={2,}/g, '').trim();
+          if (cleanLine) currentBody.push(cleanLine);
+        }
+      }
+      flush();
+
+      if (!sections.length) {
+        return fieldRow(ICONS.book, '', 'توضیحات جامع', cleanWikiText(rawText));
+      }
+
+      return sections.map(sec => {
+        const meta = getWikiSectionMeta(sec.title);
+        const inlineBody = sec.body.replace(/\n+/g, ' ، ');
+        return `
+          <div class="field-row" style="align-items:center; background:var(--surface-solid); border:1px solid var(--border); padding:6px 9px; gap:7px; border-radius:10px;">
+            <span class="fr-ico ${meta.cls}" style="width:24px; height:24px; border-radius:7px;">${meta.ico}</span>
+            <div class="fr-content" style="line-height:1.65; font-size:0.86rem;">
+              <span class="fr-label" style="font-size:0.86rem; margin-left:4px;">${escapeHTML(sec.title)}:</span><span style="color:var(--text);">${escapeHTML(inlineBody)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function escapeHTML(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function normalizePersian(t) {
+      if (!t) return '';
+      const fa = '۰۱۲۳۴۵۶۷۸۹', ar = '٠١٢٣٤٥٦٧٨٩';
+      return t.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[۰-۹]/g, d => fa.indexOf(d)).replace(/[٠-٩]/g, d => ar.indexOf(d)).replace(/\s+/g, ' ').trim();
+    }
+
+    let idb = null;
+    function openDB() {
+      return new Promise(res => {
+        if (!window.indexedDB) return res(null);
+        const r = indexedDB.open('VazheyarV4', 1);
+        r.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('favorites')) db.createObjectStore('favorites', { keyPath: 'word' });
+          if (!db.objectStoreNames.contains('cache')) db.createObjectStore('cache', { keyPath: 'key' });
+        };
+        r.onsuccess = () => { idb = r.result; res(idb); };
+        r.onerror = () => res(null);
+      });
+    }
+    const dbPut = (s, o) => { if (idb) try { idb.transaction(s, 'readwrite').objectStore(s).put(o); } catch {} };
+    const dbGet = (s, k) => new Promise(res => { if (!idb) return res(null); try { const r = idb.transaction(s, 'readonly').objectStore(s).get(k); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); } catch { res(null); } });
+    const dbAll = s => new Promise(res => { if (!idb) return res([]); try { const r = idb.transaction(s, 'readonly').objectStore(s).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); } catch { res([]); } });
+    const dbDel = (s, k) => { if (idb) try { idb.transaction(s, 'readwrite').objectStore(s).delete(k); } catch {} };
+    const dbClear = s => { if (idb) try { idb.transaction(s, 'readwrite').objectStore(s).clear(); } catch {} };
+
+    function toast(msg, type = 'info') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`; el.textContent = msg;
+      document.getElementById('toastBox').appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    function nav(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page)?.classList.add('active');
+      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === page));
+      if (page === 'history') renderHistory();
+      if (page === 'favorites') renderFavorites();
+      if (page === 'dict') renderDictionary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applySettings() {
+      document.documentElement.setAttribute('data-theme', settings.theme);
+      document.documentElement.setAttribute('data-contrast', settings.highContrast ? 'high' : 'normal');
+      document.documentElement.style.setProperty('--font-scale', settings.fontScale);
+      document.getElementById('swTheme')?.classList.toggle('on', settings.theme === 'dark');
+      document.getElementById('swContrast')?.classList.toggle('on', settings.highContrast);
+      const sel = document.getElementById('selFont'); if (sel) sel.value = String(settings.fontScale);
+      const tBtn = document.getElementById('icoTopTheme');
+      if (tBtn) tBtn.innerHTML = settings.theme === 'dark' ? ICONS.sun : ICONS.moon;
+    }
+    function toggleTheme() { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveSettings(); applySettings(); }
+    function toggleContrast() { settings.highContrast = !settings.highContrast; saveSettings(); applySettings(); }
+    function setFontScale(v) { settings.fontScale = Number(v); saveSettings(); applySettings(); }
+    function resetSettings() { settings = { theme: 'light', fontScale: 1, highContrast: false }; saveSettings(); applySettings(); toast('تنظیمات بازنشانی شد', 'ok'); }
+
+    function clearField(inputId, outId, defaultText) {
+      const inp = document.getElementById(inputId); if (inp) inp.value = '';
+      const out = document.getElementById(outId); if (out) { out.className = 'muted'; out.textContent = defaultText; }
+    }
+
+    function morphData(w) {
+      const pre = ['بی‌', 'نا', 'هم‌', 'پُر', 'باز', 'پیش‌', 'پس‌'].filter(p => w.startsWith(p));
+      const suf = ['مند', 'ستان', 'گار', 'گر', 'انه', 'وار', 'ناک', 'گاه', 'ی'].filter(s => w.endsWith(s) && w.length > s.length + 1);
+      return { pre, suf, len: w.replace(/[\s\u200c]/g, '').length };
+    }
+
+    function fieldRow(ico, cls, label, val) {
+      return `<div class="field-row"><span class="fr-ico ${cls}">${ico}</span><div class="fr-content"><span class="fr-label">${label}:</span>${escapeHTML(val)}</div></div>`;
+    }
+
+    function renderWordStrip() {
+      const cats = ['همه', ...new Set(LOCAL_LEXICON.map(i => i.cat))];
+      document.getElementById('catFilters').innerHTML = cats.map(c =>
+        `<button class="chip-light ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+      const samples = LOCAL_LEXICON.filter(i => activeCat === 'همه' || i.cat === activeCat).slice(0, 6);
+      document.getElementById('quickWordStrip').innerHTML = samples.map((it, i) =>
+        `<button class="word-pill ${i === 0 ? 'selected' : ''}" onclick="selectQuickWord('${it.word}', this)">${it.word}</button>`
+      ).join('');
+      if (samples.length) selectQuickWord(samples[0].word, document.querySelector('#quickWordStrip .word-pill'));
+    }
+    function setCat(c) { activeCat = c; renderWordStrip(); }
+
+    function selectQuickWord(word, btn) {
+      document.querySelectorAll('#quickWordStrip .word-pill').forEach(b => b.classList.remove('selected'));
+      btn?.classList.add('selected');
+      const item = LOCAL_LEXICON.find(i => i.word === word) || LOCAL_LEXICON[0];
+      const box = document.getElementById('quickSummaryBox');
+      box.innerHTML = `
+        <div class="res-head">
+          <div class="res-title-wrap">
+            <span class="res-ico-badge">${ICONS.book}</span>
+            <strong style="font-size:1.08rem; color:var(--blue);">${escapeHTML(item.word)}</strong>
+            <span class="badge gold">${escapeHTML(item.pos)}</span>
+            <span class="badge info">${escapeHTML(item.cat)}</span>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-primary btn-sm" onclick="performSearch('${item.word}')">مشاهده کامل</button>
+            <button class="btn btn-danger btn-sm" onclick="document.getElementById('quickSummaryBox').classList.remove('show')">بستن</button>
+          </div>
+        </div>
+        <div class="field-grid">
+          ${fieldRow(ICONS.book, '', 'معنی', item.meaning)}
+          ${fieldRow(ICONS.syn, 'green', 'مترادف', item.synonyms.join('، '))}
+          ${item.antonyms.length ? fieldRow(ICONS.ant, 'red', 'متضاد', item.antonyms.join('، ')) : ''}
+        </div>
+      `;
+      box.classList.add('show');
+    }
+
+
+    function addCustomWord() {
+      const w = normalizePersian(document.getElementById('newWord').value);
+      const meaning = document.getElementById('newMeaning').value.trim();
+      if (!w || !meaning) return toast('واژه و معنی الزامی است', 'err');
+      const pos = document.getElementById('newPos').value.trim() || 'اسم';
+      const syn = document.getElementById('newSyn').value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const ant = document.getElementById('newAnt').value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const example = document.getElementById('newExample').value.trim() || '';
+      const entry = { word: w, cat: 'شخصی', pron: '-', pos, root: '-', meaning, example, synonyms: syn, antonyms: ant };
+      LOCAL_LEXICON.unshift(entry);
+      const saved = JSON.parse(localStorage.getItem('vazheyar_custom_words') || '[]');
+      saved.unshift(entry);
+      localStorage.setItem('vazheyar_custom_words', JSON.stringify(saved));
+      ['newWord','newPos','newMeaning','newSyn','newAnt','newExample'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('addWordForm').classList.remove('show');
+      renderDictionary();
+      toast('واژه جدید به واژه‌نامه اضافه شد', 'ok');
+    }
+    try {
+      const savedCustom = JSON.parse(localStorage.getItem('vazheyar_custom_words') || '[]');
+      if (Array.isArray(savedCustom)) LOCAL_LEXICON.unshift(...savedCustom);
+    } catch {}
+    function renderDictionary() {
+      const q = normalizePersian(document.getElementById('dictFilter')?.value || '');
+      const cat = document.getElementById('dictCatSelect')?.value || 'همه';
+      const list = LOCAL_LEXICON.filter(i => (cat === 'همه' || i.cat === cat) && (!q || i.word.includes(q) || i.meaning.includes(q)));
+      document.getElementById('dictGrid').innerHTML = list.map(m => `
+        <div class="dict-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--blue); font-size:1.02rem;">${escapeHTML(m.word)}</strong>
+            <span class="badge gold">${escapeHTML(m.pos)}</span>
+          </div>
+          <div class="muted" style="line-height:1.7;">${escapeHTML(m.meaning)}</div>
+          <div style="display:flex; gap:5px; margin-top:auto;">
+            <button class="btn btn-secondary btn-sm" onclick="performSearch('${m.word}')">جزئیات</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleFavorite('${m.word}')">ذخیره</button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty">واژه‌ای با این مشخصات یافت نشد.</div>';
+    }
+
+    function setSearchType(type, el) {
+      searchType = type;
+      document.querySelectorAll('.search-options .chip[data-stype]').forEach(c => c.classList.remove('active'));
+      el?.classList.add('active');
+    }
+    function randomWord() { const w = LOCAL_LEXICON[Math.floor(Math.random() * LOCAL_LEXICON.length)]; performSearch(w.word); }
+    function clearSearchInput() { document.getElementById('mainSearch').value = ''; document.getElementById('liveSuggestions').classList.remove('open'); }
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return toast('مرورگر پشتیبانی نمی‌کند', 'err');
+      const rec = new SR(); rec.lang = 'fa-IR';
+      rec.onresult = e => { const t = e.results[0][0].transcript; document.getElementById('mainSearch').value = t; performSearch(t); };
+      rec.start(); toast('در حال شنیدن...');
+    }
+
+    async function fetchLexiconExtract(word, lang = 'fa') {
+      const url = `https://${lang}.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles=${encodeURIComponent(word)}`;
+      try {
+        const res = await fetch(url); if (!res.ok) return null;
+        const d = await res.json(); const f = Object.values(d?.query?.pages || {})[0];
+        if (!f || f.missing !== undefined || !f.extract) return null;
+        return { title: f.title, text: f.extract.slice(0, 1000) + (f.extract.length > 1000 ? '...' : '') };
+      } catch { return null; }
+    }
+
+    async function performSearch(override) {
+      const raw = (override !== undefined ? override : document.getElementById('mainSearch').value).trim();
+      const q = normalizePersian(raw);
+      if (!q) return toast('واژه‌ای وارد کنید', 'err');
+      currentQuery = q;
+      if (!activeTabs.includes(q)) activeTabs.unshift(q);
+      if (activeTabs.length > 6) activeTabs.pop();
+
+      document.getElementById('liveSuggestions').classList.remove('open');
+      document.getElementById('resQueryTitle').textContent = q;
+      renderActiveResultChips();
+      document.getElementById('resultsContainer').innerHTML = '<div class="empty">در حال بررسی...</div>';
+      nav('results');
+
+      dbPut('history', { id: 'h_' + Date.now(), query: q, ts: new Date().toLocaleString('fa-IR') });
+      renderRecentChips();
+
+      const cards = [];
+      const local = LOCAL_LEXICON.filter(i =>
+        searchType === 'partial' ? normalizePersian(i.word).includes(q)
+        : searchType === 'syn' ? i.synonyms.some(s => normalizePersian(s).includes(q)) || normalizePersian(i.word) === q
+        : searchType === 'ant' ? i.antonyms.some(a => normalizePersian(a).includes(q)) || normalizePersian(i.word) === q
+        : normalizePersian(i.word) === q
+      );
+
+      local.forEach((m, idx) => {
+        const md = morphData(m.word);
+        cards.push(`
+          <article class="res-item" id="resCard-loc-${idx}">
+            <div class="res-head">
+              <div class="res-title-wrap">
+                <span class="res-ico-badge">${ICONS.book}</span>
+                <strong style="font-size:1.15rem;">${escapeHTML(m.word)}</strong>
+                <span class="ltr muted">/${escapeHTML(m.pron)}/</span>
+                <span class="badge gold">واژه‌نامه جامع</span>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-secondary btn-sm" onclick="copyText(${JSON.stringify(m.word + ': ' + m.meaning)})">کپی</button>
+                <button class="btn btn-danger btn-sm" onclick="document.getElementById('resCard-loc-${idx}').remove()">حذف</button>
+              </div>
+            </div>
+            <div class="result-icon-bar">
+              <div class="graphic-stat"><span class="gs-ico gold">${ICONS.tag}</span><div class="gs-text"><span class="gs-label">نوع واژه</span><span class="gs-val">${escapeHTML(m.pos)}</span></div></div>
+              <div class="graphic-stat"><span class="gs-ico">${ICONS.root}</span><div class="gs-text"><span class="gs-label">ریشه</span><span class="gs-val">${escapeHTML(m.root)}</span></div></div>
+              <div class="graphic-stat"><span class="gs-ico green">${ICONS.ruler}</span><div class="gs-text"><span class="gs-label">تعداد حروف</span><span class="gs-val">${md.len} حرف</span></div></div>
+              <div class="graphic-stat"><span class="gs-ico">${ICONS.spark}</span><div class="gs-text"><span class="gs-label">حوزه</span><span class="gs-val">${escapeHTML(m.cat)}</span></div></div>
+            </div>
+            <div class="field-grid">
+              ${fieldRow(ICONS.book, '', 'معنی', m.meaning)}
+              ${fieldRow(ICONS.quote, 'gold', 'مثال', m.example)}
+              ${fieldRow(ICONS.syn, 'green', 'مترادف‌ها', m.synonyms.join('، '))}
+              ${m.antonyms.length ? fieldRow(ICONS.ant, 'red', 'متضادها', m.antonyms.join('، ')) : ''}
+            </div>
+          </article>
+        `);
+      });
+
+      const md = morphData(q);
+      cards.push(`
+        <article class="res-item" id="resCard-morph">
+          <div class="res-head">
+            <div class="res-title-wrap">
+              <span class="res-ico-badge blue">${ICONS.ruler}</span>
+              <strong>تحلیل ساختار واژه: ${escapeHTML(q)}</strong>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="document.getElementById('resCard-morph').remove()">حذف</button>
+          </div>
+          <div class="result-icon-bar">
+            <div class="graphic-stat"><span class="gs-ico">${ICONS.ruler}</span><div class="gs-text"><span class="gs-label">طول واژه</span><span class="gs-val">${md.len} حرف</span></div></div>
+            <div class="graphic-stat"><span class="gs-ico gold">${ICONS.root}</span><div class="gs-text"><span class="gs-label">پیشوند</span><span class="gs-val">${md.pre.join('، ') || 'ندارد'}</span></div></div>
+            <div class="graphic-stat"><span class="gs-ico green">${ICONS.tag}</span><div class="gs-text"><span class="gs-label">پسوند</span><span class="gs-val">${md.suf.join('، ') || 'ندارد'}</span></div></div>
+          </div>
+        </article>
+      `);
+
+      let extRaw = '';
+      let extCleaned = '';
+      if (navigator.onLine) {
+        const ext = await fetchLexiconExtract(q, /^[a-zA-Z\s-]+$/.test(q) ? 'en' : 'fa');
+        if (ext && ext.text) {
+          extRaw = ext.text;
+          extCleaned = cleanWikiText(ext.text);
+        }
+      }
+
+      if (local.length === 0 && extRaw) {
+        const md0 = morphData(q);
+        cards.unshift(`
+          <article class="res-item" id="resCard-loc-ext">
+            <div class="res-head">
+              <div class="res-title-wrap">
+                <span class="res-ico-badge">${ICONS.book}</span>
+                <strong style="font-size:1.15rem;">${escapeHTML(q)}</strong>
+                <span class="badge gold">واژه‌نامه جامع</span>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-secondary btn-sm" onclick="copyText(${JSON.stringify(q + ': ' + extCleaned)})">کپی</button>
+                <button class="btn btn-danger btn-sm" onclick="document.getElementById('resCard-loc-ext').remove()">حذف</button>
+              </div>
+            </div>
+            <div class="result-icon-bar">
+              <div class="graphic-stat"><span class="gs-ico gold">${ICONS.tag}</span><div class="gs-text"><span class="gs-label">نوع واژه</span><span class="gs-val">تکمیلی</span></div></div>
+              <div class="graphic-stat"><span class="gs-ico green">${ICONS.ruler}</span><div class="gs-text"><span class="gs-label">تعداد حروف</span><span class="gs-val">${md0.len} حرف</span></div></div>
+            </div>
+            <div class="field-grid" style="gap:8px;">
+              ${formatWikiSectionsHTML(extRaw)}
+            </div>
+          </article>
+        `);
+      } else if (local.length > 0 && extRaw) {
+        cards[0] = cards[0].replace('</article>', `<div class="field-grid" style="margin-top:8px; gap:8px;">${formatWikiSectionsHTML(extRaw)}</div></article>`);
+      }
+      document.getElementById('resultsContainer').innerHTML = cards.join('');
+    }
+
+    function renderActiveResultChips() {
+      document.getElementById('activeResultChips').innerHTML = activeTabs.map(w => `
+        <span class="word-pill ${w === currentQuery ? 'selected' : ''}">
+          <span onclick="performSearch('${w}')" style="cursor:pointer;">${escapeHTML(w)}</span>
+          <button class="pill-x" onclick="removeTab('${w}')" title="بستن">×</button>
+        </span>
+      `).join('');
+    }
+    function removeTab(w) { activeTabs = activeTabs.filter(x => x !== w); renderActiveResultChips(); if (w === currentQuery) closeSearchResults(); }
+    function closeSearchResults() { document.getElementById('resultsContainer').innerHTML = '<div class="empty">نتیجه بسته شد.</div>'; document.getElementById('resQueryTitle').textContent = '—'; }
+    function copyText(t) { navigator.clipboard?.writeText(t).then(() => toast('کپی شد', 'ok')); }
+
+    async function runCompare() {
+      const q = normalizePersian(document.getElementById('compareInput').value);
+      if (!q) return toast('واژه‌ای وارد کنید', 'err');
+      const local = LOCAL_LEXICON.find(i => normalizePersian(i.word) === q);
+      const md = morphData(q);
+      document.getElementById('compareResults').innerHTML = `
+        <div class="res-item" style="margin:0;"><div class="res-title-wrap" style="margin-bottom:5px;"><span class="res-ico-badge">${ICONS.book}</span><strong>معنایی</strong></div><div class="muted" style="line-height:1.75;">${escapeHTML(local ? local.meaning : 'در بانک داخلی ثبت نشده است.')}</div></div>
+        <div class="res-item" style="margin:0;"><div class="res-title-wrap" style="margin-bottom:5px;"><span class="res-ico-badge blue">${ICONS.syn}</span><strong>مترادف و متضاد</strong></div><div class="muted" style="line-height:1.75;">${escapeHTML(local ? 'مترادف: ' + local.synonyms.join('، ') + ' | متضاد: ' + (local.antonyms.join('، ') || 'ندارد') : 'نمونه موجود نیست')}</div></div>
+        <div class="res-item" style="margin:0;"><div class="res-title-wrap" style="margin-bottom:5px;"><span class="res-ico-badge">${ICONS.ruler}</span><strong>ساختار</strong></div><div class="muted" style="line-height:1.75;">طول: ${md.len} حرف | پیشوند: ${md.pre.join('، ') || 'ندارد'}</div></div>
+      `;
+    }
+
+    function findSynAnt() {
+      const q = normalizePersian(document.getElementById('synAntInput').value);
+      const m = LOCAL_LEXICON.find(i => normalizePersian(i.word) === q);
+      document.getElementById('synAntOutput').innerHTML = m
+        ? `<div class="field-grid">${fieldRow(ICONS.syn, 'green', 'مترادف', m.synonyms.join('، '))}${fieldRow(ICONS.ant, 'red', 'متضاد', m.antonyms.join('، ') || 'ثبت نشده')}</div>`
+        : 'واژه‌ای از واژه‌نامه را وارد کنید (مثلاً: دانش، آزادگی، سپهر، امید).';
+    }
+    function analyzeMorphology() {
+      const w = normalizePersian(document.getElementById('morphInput').value);
+      if (!w) return;
+      const m = morphData(w);
+      document.getElementById('morphOutput').innerHTML = `<div class="field-grid">${fieldRow(ICONS.ruler, '', 'طول', m.len + ' حرف')}${fieldRow(ICONS.root, 'gold', 'پیشوند', m.pre.join('، ') || 'ندارد')}${fieldRow(ICONS.tag, 'green', 'پسوند', m.suf.join('، ') || 'ندارد')}</div>`;
+    }
+    function checkSpelling() {
+      const raw = document.getElementById('spellInput').value.trim();
+      if (!raw) return toast('متنی برای بررسی وارد کنید', 'err');
+      const t = normalizePersian(raw);
+      const hits = SPELL_FIXES.filter(s => s.wrong !== s.right && t.includes(normalizePersian(s.wrong)));
+      const spaced = raw.match(/(^|\s)(می|نمی)\s+(?=[\u0600-\u06FF]+)/g);
+      let rows = hits.map(h => `<div class="field-row"><span class="fr-ico red">${ICONS.ant}</span><div class="fr-content">غلط احتمالی: <span class="spell-err">${escapeHTML(h.wrong)}</span> ← پیشنهاد: <span class="spell-ok">${escapeHTML(h.right)}</span></div></div>`);
+      if (spaced && spaced.length) {
+        rows.push(`<div class="field-row"><span class="fr-ico red">${ICONS.ant}</span><div class="fr-content">فاصله‌گذاری: پس از <span class="spell-err">«می / نمی»</span> از نیم‌فاصله استفاده کنید.</div></div>`);
+      }
+      document.getElementById('spellOutput').innerHTML = rows.length
+        ? rows.join('')
+        : `<div class="field-row"><span class="fr-ico green">${ICONS.check}</span><div class="fr-content spell-ok">غلط املایی شناخته‌شده‌ای یافت نشد.</div></div>`;
+    }
+    function fixSpelling() {
+      const el = document.getElementById('spellInput');
+      let t = normalizePersian(el.value);
+      SPELL_FIXES.forEach(s => { t = t.split(s.wrong).join(s.right); });
+      el.value = t; checkSpelling(); toast('اصلاح املایی انجام شد', 'ok');
+    }
+    function analyzeText() {
+      const t = document.getElementById('textToolInput').value.trim();
+      const words = t ? t.split(/\s+/).length : 0;
+      document.getElementById('textToolOutput').textContent = `تعداد کلمات: ${words} | تعداد کاراکترها: ${t.length}`;
+    }
+    function normalizeTextTool() { const el = document.getElementById('textToolInput'); el.value = normalizePersian(el.value); toast('متن یکسان‌سازی شد', 'ok'); }
+    function checkRhyme() {
+      const w = normalizePersian(document.getElementById('rhymeInput').value);
+      if (!w) return;
+      const end = w.slice(-2);
+      const matches = LOCAL_LEXICON.filter(i => i.word.endsWith(end) && i.word !== w).map(i => i.word);
+      document.getElementById('rhymeOutput').textContent = `حروف پایانی: «${end}» | هم‌قافیه‌ها: ${matches.join('، ') || 'یافت نشد'}`;
+    }
+    function explainProverb() {
+      const q = normalizePersian(document.getElementById('provAskInput').value);
+      if (!q) return toast('ضرب‌المثلی بنویسید', 'err');
+      const found = PROVERBS.find(p => normalizePersian(p.text).includes(q) || q.includes(normalizePersian(p.text).slice(0, 8)));
+      document.getElementById('provAskOutput').innerHTML = found
+        ? `<div class="field-row"><span class="fr-ico gold">${ICONS.quote}</span><div class="fr-content"><strong>${escapeHTML(found.text)}</strong><br/>معنی: ${escapeHTML(found.meaning)}</div></div>`
+        : `<div class="field-row"><span class="fr-ico">${ICONS.info}</span><div class="fr-content">این ضرب‌المثل در فهرست آماده نبود؛ از گنجینه زیر می‌توانید موارد مشابه را ببینید.</div></div>`;
+    }
+    function renderProverbs() {
+      const q = normalizePersian(document.getElementById('proverbSearch')?.value || '');
+      document.getElementById('proverbList').innerHTML = PROVERBS.filter(p => !q || p.text.includes(q) || p.meaning.includes(q)).map(p => `
+        <div class="res-item" style="margin-bottom:7px;">
+          <div class="res-head"><div class="res-title-wrap"><span class="res-ico-badge">${ICONS.quote}</span><strong>${escapeHTML(p.text)}</strong></div><span class="badge gold">${p.tag}</span></div>
+          <div class="muted">${escapeHTML(p.meaning)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlash() {
+      const item = LOCAL_LEXICON[flashIdx];
+      document.getElementById('flashCard').classList.remove('flipped');
+      document.getElementById('fcWord').textContent = item.word;
+      document.getElementById('fcPos').textContent = item.pos;
+      document.getElementById('fcMeaning').textContent = item.meaning;
+      document.getElementById('fcSyn').textContent = 'مترادف: ' + item.synonyms.join('، ');
+      document.getElementById('fcCounter').textContent = `${flashIdx + 1} / ${LOCAL_LEXICON.length}`;
+    }
+    function moveFlash(d) { flashIdx = (flashIdx + d + LOCAL_LEXICON.length) % LOCAL_LEXICON.length; renderFlash(); }
+
+    let quizIdx = 0, quizScore = 0, quizMode = 'meaning', quizOrder = [];
+    function startQuiz(mode, el) {
+      quizMode = mode; quizIdx = 0; quizScore = 0;
+      quizOrder = [...LOCAL_LEXICON].sort(() => Math.random() - 0.5).slice(0, 12);
+      document.querySelectorAll('#page-learn .chip-light').forEach(c => c.classList.remove('active'));
+      el?.classList.add('active'); renderQuiz();
+    }
+    function renderQuiz() {
+      const box = document.getElementById('quizArea');
+      const total = quizOrder.length;
+      if (quizIdx >= total) {
+        box.innerHTML = `<div class="empty"><strong>پایان آزمون</strong><p>امتیاز: ${quizScore} از ${total}</p><button class="btn btn-primary btn-sm" onclick="startQuiz('${quizMode}')">شروع مجدد</button></div>`;
+        return;
+      }
+      const it = quizOrder[quizIdx];
+      let q = '', ans = '', pool = [];
+      if (quizMode === 'spell') {
+        const sp = SPELL_FIXES[quizIdx % SPELL_FIXES.length];
+        q = `نگارش درست کدام است؟`;
+        ans = sp.right;
+        pool = [sp.wrong, normalizePersian(sp.wrong)];
+      } else {
+        q = quizMode === 'meaning' ? `(${quizIdx + 1}/${total}) معنی «${it.word}» کدام است؟`
+          : quizMode === 'syn' ? `(${quizIdx + 1}/${total}) مترادف «${it.word}» کدام است؟`
+          : `(${quizIdx + 1}/${total}) متضاد «${it.word}» کدام است؟`;
+        ans = quizMode === 'meaning' ? it.meaning : quizMode === 'syn' ? it.synonyms[0] : (it.antonyms[0] || it.synonyms[0]);
+        pool = LOCAL_LEXICON.filter(x => x.word !== it.word).sort(() => Math.random() - 0.5).slice(0, 3)
+          .map(x => quizMode === 'meaning' ? x.meaning : quizMode === 'syn' ? x.synonyms[0] : (x.antonyms[0] || x.synonyms[0]));
+      }
+      const opts = [ans, ...pool.filter(p => p !== ans)].slice(0, 4).sort(() => Math.random() - 0.5);
+      box.innerHTML = `<div style="font-weight:700; margin-bottom:7px; font-size:0.9rem;">${q}</div>${opts.map(o => `<button class="quiz-opt" onclick='ansQuiz(this, ${JSON.stringify(o)}, ${JSON.stringify(ans)})'>${escapeHTML(o)}</button>`).join('')}`;
+    }
+    function ansQuiz(btn, c, a) {
+      document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+      if (c === a) { btn.classList.add('correct'); quizScore++; } else btn.classList.add('wrong');
+      setTimeout(() => { quizIdx++; renderQuiz(); }, 650);
+    }
+
+    async function toggleFavorite(word) {
+      if (!word) return;
+      const ex = await dbGet('favorites', word);
+      if (ex) { dbDel('favorites', word); toast('حذف شد'); }
+      else { dbPut('favorites', { word, ts: new Date().toLocaleDateString('fa-IR') }); toast('ذخیره شد', 'ok'); }
+      renderFavorites();
+    }
+    async function renderFavorites() {
+      const all = await dbAll('favorites');
+      document.getElementById('favoritesList').innerHTML = all.length ? all.map(i => `
+        <div class="res-item" style="display:flex; justify-content:space-between; align-items:center; padding:9px 12px;">
+          <strong onclick="performSearch('${i.word}')" style="cursor:pointer;">${escapeHTML(i.word)}</strong>
+          <button class="btn btn-danger btn-sm" onclick="toggleFavorite('${i.word}')">حذف</button>
+        </div>
+      `).join('') : '<div class="empty">علاقه‌مندی‌ای ثبت نشده است.</div>';
+    }
+    async function exportFavorites() {
+      const all = await dbAll('favorites'); if (!all.length) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([all.map(x => x.word).join('\n')], { type: 'text/plain;charset=utf-8' }));
+      a.download = 'vazheyar-favorites.txt'; a.click();
+    }
+    function clearFavorites() { dbClear('favorites'); renderFavorites(); toast('پاک شد'); }
+
+    async function renderHistory() {
+      const all = (await dbAll('history')).sort((a, b) => b.id.localeCompare(a.id));
+      document.getElementById('historyList').innerHTML = all.length ? all.map(h => `
+        <div class="res-item" style="display:flex; justify-content:space-between; align-items:center; padding:9px 12px;">
+          <span onclick="performSearch('${h.query}')" style="cursor:pointer;"><strong>${escapeHTML(h.query)}</strong> <small class="muted">${escapeHTML(h.ts)}</small></span>
+          <button class="btn btn-danger btn-sm" onclick="dbDel('history', '${h.id}'); renderHistory(); renderRecentChips();">حذف</button>
+        </div>
+      `).join('') : '<div class="empty">تاریخچه خالی است.</div>';
+    }
+    function clearHistory() { dbClear('history'); renderHistory(); renderRecentChips(); toast('تاریخچه پاک شد'); }
+    function clearCache() { dbClear('cache'); toast('کش پاک شد', 'ok'); }
+    async function renderRecentChips() {
+      const all = (await dbAll('history')).sort((a, b) => b.id.localeCompare(a.id)).slice(0, 6);
+      document.getElementById('recentChips').innerHTML = all.length ? all.map(h => `
+        <span class="word-pill"><span onclick="performSearch('${h.query}')" style="cursor:pointer;">${escapeHTML(h.query)}</span>
+        <button class="pill-x" onclick="dbDel('history', '${h.id}'); renderRecentChips();">×</button></span>
+      `).join('') : '<span class="muted">هنوز جست‌وجویی ثبت نشده.</span>';
+    }
+    async function exportBackup() {
+      const data = { settings, favorites: await dbAll('favorites'), history: await dbAll('history') };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'vazheyar-backup.json'; a.click(); toast('فایل پشتیبان دانلود شد', 'ok');
+    }
+
+    async function init() {
+      const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+      ['icoTopSearch','btnSearchIco','dnResults','iSearch','ctResIco'].forEach(id => setHtml(id, ICONS.search));
+      ['icoTopAbout','dnAbout','iAbout'].forEach(id => setHtml(id, ICONS.info));
+      ['icoTopSet','dnSet','iSet','ctSet1'].forEach(id => setHtml(id, ICONS.settings));
+      setHtml('btnClearSearch', ICONS.close); setHtml('btnVoiceSearch', ICONS.mic);
+      ['shIco','ctQuickIco','ctRhymeIco','ctFlashIco','ctAbt2'].forEach(id => setHtml(id, ICONS.spark));
+      ['dnHome','iHome'].forEach(id => setHtml(id, ICONS.home));
+      ['dnDict','iDict','ctDictIco','dnTools','iTools','ctWotdIco','ctTextIco','ctSet2','ctAbt1'].forEach(id => setHtml(id, ICONS.book));
+      ['dnLearn','iLearn','ctQuizIco'].forEach(id => setHtml(id, ICONS.learn));
+      ['dnFav','ctFavIco'].forEach(id => setHtml(id, ICONS.heart));
+      ['dnHist','ctRecIco','ctHistIco'].forEach(id => setHtml(id, ICONS.clock));
+      ['dnCompare','ctCmpIco'].forEach(id => setHtml(id, ICONS.compare));
+      setHtml('ctSynIco', ICONS.syn); setHtml('ctMorphIco', ICONS.ruler); setHtml('ctSpellIco', ICONS.check);
+      ['ctProvIco','ctProvAskIco'].forEach(id => setHtml(id, ICONS.quote));
+      setHtml('aboutEmblem', ICONS.award); setHtml('designerEmblem', ICONS.award);
+
+      const cats = [...new Set(LOCAL_LEXICON.map(i => i.cat))];
+      const sel = document.getElementById('dictCatSelect');
+      if (sel) sel.innerHTML = '<option value="همه">همه حوزه‌ها</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      setHtml('aboutFeatures', [
+        fieldRow(ICONS.book, '', 'واژه‌نامه جامع', 'جست‌وجوی سریع معانی، ریشه، مثال، مترادف و متضاد با فیلتر حوزه‌ای'),
+        fieldRow(ICONS.check, 'green', 'غلط‌یاب و ابزار نگارشی', 'تشخیص و اصلاح غلط‌های املایی، آمارگر متن و قافیه‌سنج'),
+        fieldRow(ICONS.quote, 'gold', 'گنجینه ضرب‌المثل‌ها', 'معنی‌یاب ضرب‌المثل و مجموعه‌ای خواندنی از مثل‌های فارسی'),
+        fieldRow(ICONS.award, '', 'طراح و توسعه‌دهنده', 'جواد قیصری — معماری ساده، منظم و کاربردی برای فارسی‌زبانان')
+      ].join(''));
+
+      document.getElementById('lexCountBadge').textContent = 'واژه‌نامه فعال';
+      applySettings(); await openDB(); renderWordStrip(); renderDictionary();
+
+      const w = LOCAL_LEXICON[new Date().getDate() % LOCAL_LEXICON.length];
+      setHtml('wotdContent', `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+          <h3 style="margin:0; color:var(--blue); font-size:1.3rem;">${w.word}</h3>
+          <span class="ltr muted">/${w.pron}/</span>
+        </div>
+        <div class="field-grid">${fieldRow(ICONS.book, '', 'معنی', w.meaning)}${fieldRow(ICONS.quote, 'gold', 'مثال', w.example)}</div>
+        <div style="margin-top:9px;"><button class="btn btn-primary btn-sm" onclick="performSearch('${w.word}')">مشاهده کامل</button></div>
+      `);
+
+      renderRecentChips(); renderProverbs(); renderFlash(); startQuiz('meaning');
+
+      const sIn = document.getElementById('mainSearch');
+      sIn.addEventListener('keydown', e => { if (e.key === 'Enter') performSearch(); });
+      sIn.addEventListener('input', () => {
+        const q = normalizePersian(sIn.value);
+        const box = document.getElementById('liveSuggestions');
+        if (!q) { box.classList.remove('open'); return; }
+        const ms = LOCAL_LEXICON.filter(i => i.word.includes(q));
+        box.innerHTML = ms.map(m => `<div class="sugg-item" onclick="performSearch('${m.word}')"><strong>${m.word}</strong><span class="badge gold">${m.pos}</span></div>`).join('');
+        box.classList.toggle('open', ms.length > 0);
+      });
+    }
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
