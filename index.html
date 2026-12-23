@@ -443,7 +443,7 @@
           <span class="badge gold" id="lexCountBadge">واژه‌نامه فعال</span>
         </div>
         <div class="search-box">
-          <input id="mainSearch" type="text" placeholder="واژه را بنویسید... (مثلاً: دانش، آزادگی، سپهر، کتاب)" autocomplete="off" />
+          <input id="mainSearch" type="text" placeholder="واژه را بنویسید..." autocomplete="off" />
           <button class="s-ico" id="btnClearSearch" title="پاک‌سازی" onclick="clearSearchInput()"></button>
           <button class="s-ico" id="btnVoiceSearch" title="جست‌وجوی صوتی" onclick="startVoiceSearch()"></button>
           <button class="btn-search" onclick="performSearch()"><span id="btnSearchIco"></span>جست‌وجو</button>
@@ -609,7 +609,7 @@
         <div class="card" style="margin:0;">
           <h3 class="card-title" style="margin-bottom:8px;"><span class="t-ico" id="ctProvAskIco"></span>معنی‌یاب ضرب‌المثل</h3>
           <div style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
-            <input class="input" id="provAskInput" placeholder="یک ضرب‌المثل بنویسید تا معنی شود..." style="flex:1; min-width:140px;" />
+            <input class="input" id="provAskInput" placeholder="ضرب‌المثل..." style="flex:1; min-width:110px;" />
             <button class="btn btn-primary btn-sm" onclick="explainProverb()">معنی کن</button>
             <button class="btn btn-danger btn-sm" onclick="clearField('provAskInput','provAskOutput','ضرب‌المثل را بنویسید یا از گنجینه زیر انتخاب کنید.')">پاک کردن</button>
           </div>
@@ -621,7 +621,7 @@
         <div class="card-header">
           <h3 class="card-title"><span class="t-ico gold" id="ctProvIco"></span>گنجینه فراوان ضرب‌المثل‌های فارسی</h3>
           <div style="display:flex; gap:5px; align-items:center;">
-            <input class="input" id="proverbSearch" placeholder="جست‌وجو در ضرب‌المثل‌ها..." style="width:210px;" oninput="renderProverbs()" />
+            <input class="input" id="proverbSearch" placeholder="جست‌وجو در مثل‌ها..." style="flex:1; min-width:130px; max-width:220px;" oninput="renderProverbs()" />
             <button class="btn btn-danger btn-sm" onclick="document.getElementById('proverbSearch').value=''; renderProverbs();">پاک کردن</button>
           </div>
         </div>
@@ -769,7 +769,7 @@
           <div class="designer-emblem" id="designerEmblem"></div>
           <div>
             <div style="font-weight:800; font-size:1.04rem;">جواد قیصری</div>
-            <div class="muted">طراح و توسعه‌دهنده واژه‌یار فارسی (VAZHEYAR · v4.1)</div>
+            <div class="muted">طراح و توسعه‌دهنده واژه‌یار فارسی (VAZHEYAR · v4.2)</div>
           </div>
         </div>
       </div>
@@ -875,36 +875,36 @@
     ];
 
     const SPELL_FIXES = [
-      { wrong: 'مسولیت', right: 'مسئولیت' },
-      { wrong: 'مسول', right: 'مسئول' },
-      { wrong: 'مسئله', right: 'مسئله' },
-      { wrong: 'مسله', right: 'مسئله' },
-      { wrong: 'طمانینه', right: 'طمأنینه' },
-      { wrong: 'اطمینان', right: 'اطمینان' },
-      { wrong: 'موقیت', right: 'موقعیت' },
-      { wrong: 'موقعیت', right: 'موقعیت' },
-      { wrong: 'تلفظ', right: 'تلفظ' },
-      { wrong: 'غلت', right: 'غلط' },
-      { wrong: 'اطلاعت', right: 'اطلاعات' },
-      { wrong: 'پیشنهادات', right: 'پیشنهادها' },
-      { wrong: 'امکاناتات', right: 'امکانات' },
-      { wrong: 'اطلاعاتات', right: 'اطلاعات' },
-      { wrong: 'باشگاهها', right: 'باشگاه‌ها' },
-      { wrong: 'کتابها', right: 'کتاب‌ها' },
-      { wrong: 'میخواهم', right: 'می‌خواهم' },
-      { wrong: 'میتوانم', right: 'می‌توانم' },
-      { wrong: 'میشود', right: 'می‌شود' },
-      { wrong: 'میکند', right: 'می‌کند' },
-      { wrong: 'میگوید', right: 'می‌گوید' },
-      { wrong: 'میرود', right: 'می‌رود' },
-      { wrong: 'نمیدانم', right: 'نمی‌دانم' },
-      { wrong: 'نمیتوانم', right: 'نمی‌توانم' },
-      { wrong: 'نمیخواهم', right: 'نمی‌خواهم' },
-      { wrong: 'انشالله', right: 'إن‌شاءالله' },
-      { wrong: 'بهرحال', right: 'به‌هرحال' },
-      { wrong: 'بعنوان', right: 'به‌عنوان' },
-      { wrong: 'درباره ی', right: 'درباره‌ی' },
-      { wrong: 'خانه ی', right: 'خانه‌ی' }
+      { wrong: 'مسولیت', right: 'مسئولیت', alts: ['مسولیت', 'مسئولییت', 'مصئولیت'] },
+      { wrong: 'مسول', right: 'مسئول', alts: ['مسول', 'مصول', 'مسئووول'] },
+      { wrong: 'مسله', right: 'مسئله', alts: ['مسله', 'مصئله', 'مسئلح'] },
+      { wrong: 'طمانینه', right: 'طمأنینه', alts: ['طمانینه', 'تمانینه', 'طمأنینع'] },
+      { wrong: 'اطمیناان', right: 'اطمینان', alts: ['اطمیناان', 'اتمینان', 'اطمنان'] },
+      { wrong: 'موقیت', right: 'موقعیت', alts: ['موقیت', 'موغعیت', 'مقویت'] },
+      { wrong: 'تلفض', right: 'تلفظ', alts: ['تلفض', 'تلفذ', 'تلفز'] },
+      { wrong: 'غلت', right: 'غلط', alts: ['غلت', 'قلت', 'قلط'] },
+      { wrong: 'اطلاعت', right: 'اطلاعات', alts: ['اطلاعت', 'اتلاعات', 'اطلاعاتت'] },
+      { wrong: 'پیشنهادات', right: 'پیشنهادها', alts: ['پیشنهادات', 'پیش‌نهادات', 'پیشنهدها'] },
+      { wrong: 'باشگاهها', right: 'باشگاه‌ها', alts: ['باشگاهها', 'باشگاها', 'باشگاه ها'] },
+      { wrong: 'کتابها', right: 'کتاب‌ها', alts: ['کتابها', 'کتاب ها', 'کتابهها'] },
+      { wrong: 'میخواهم', right: 'می‌خواهم', alts: ['میخواهم', 'می خواهم', 'میخاهم'] },
+      { wrong: 'میتوانم', right: 'می‌توانم', alts: ['میتوانم', 'می توانم', 'می تواننم'] },
+      { wrong: 'میشود', right: 'می‌شود', alts: ['میشود', 'می شود', 'میشودد'] },
+      { wrong: 'میکند', right: 'می‌کند', alts: ['میکند', 'می کند', 'میکندد'] },
+      { wrong: 'میگوید', right: 'می‌گوید', alts: ['میگوید', 'می گوید', 'میگویدد'] },
+      { wrong: 'میرود', right: 'می‌رود', alts: ['میرود', 'می رود', 'میرودد'] },
+      { wrong: 'نمیدانم', right: 'نمی‌دانم', alts: ['نمیدانم', 'نمی دانم', 'نمیدانمم'] },
+      { wrong: 'نمیتوانم', right: 'نمی‌توانم', alts: ['نمیتوانم', 'نمی توانم', 'نمی‌توننم'] },
+      { wrong: 'نمیخواهم', right: 'نمی‌خواهم', alts: ['نمیخواهم', 'نمی خواهم', 'نمیخاهم'] },
+      { wrong: 'انشالله', right: 'ان‌شاءالله', alts: ['انشالله', 'انشالا', 'انشاالله'] },
+      { wrong: 'بهرحال', right: 'به‌هرحال', alts: ['بهرحال', 'به هر حال', 'بحرحال'] },
+      { wrong: 'بعنوان', right: 'به‌عنوان', alts: ['بعنوان', 'به عنوان', 'ب‌عنوان'] },
+      { wrong: 'درباره ی', right: 'درباره‌ی', alts: ['درباره ی', 'در باره ی', 'دربارهی'] },
+      { wrong: 'خانه ی', right: 'خانه‌ی', alts: ['خانه ی', 'خانهی', 'خانه‌ ی'] },
+      { wrong: 'توضیخ', right: 'توضیح', alts: ['توضیخ', 'توزیخ', 'توزیح'] },
+      { wrong: 'سپاسگزار', right: 'سپاسگزار', alts: ['سپاسگذار', 'سپاصگزار', 'سپاس‌گذار'] },
+      { wrong: 'قضاوت', right: 'قضاوت', alts: ['غضاوت', 'قزاوت', 'قذاوت'] },
+      { wrong: 'متقاعد', right: 'متقاعد', alts: ['متغاعد', 'متکاعد', 'متقااد'] }
     ];
 
     const LS_KEY = 'vazheyar_v4_settings';
@@ -1310,10 +1310,29 @@
 
     function findSynAnt() {
       const q = normalizePersian(document.getElementById('synAntInput').value);
-      const m = LOCAL_LEXICON.find(i => normalizePersian(i.word) === q);
-      document.getElementById('synAntOutput').innerHTML = m
-        ? `<div class="field-grid">${fieldRow(ICONS.syn, 'green', 'مترادف', m.synonyms.join('، '))}${fieldRow(ICONS.ant, 'red', 'متضاد', m.antonyms.join('، ') || 'ثبت نشده')}</div>`
-        : 'واژه‌ای از واژه‌نامه را وارد کنید (مثلاً: دانش، آزادگی، سپهر، امید).';
+      if (!q) return toast('واژه‌ای وارد کنید', 'err');
+      let m = LOCAL_LEXICON.find(i => normalizePersian(i.word) === q);
+      let reverseHint = '';
+      if (!m) {
+        m = LOCAL_LEXICON.find(i => i.antonyms.some(a => normalizePersian(a) === q));
+        if (m) reverseHint = ` (متضادِ «${m.word}»)`;
+      }
+      if (!m) {
+        m = LOCAL_LEXICON.find(i => i.synonyms.some(s => normalizePersian(s) === q));
+        if (m) reverseHint = ` (هم‌معنیِ «${m.word}»)`;
+      }
+      if (!m) {
+        m = LOCAL_LEXICON.find(i => normalizePersian(i.word).includes(q));
+      }
+      if (m) {
+        const synList = m.synonyms.length ? m.synonyms.join('، ') : 'ثبت نشده';
+        const antList = m.antonyms.length ? m.antonyms.join('، ') : (reverseHint.includes('متضاد') ? m.word : 'ثبت نشده');
+        document.getElementById('synAntOutput').innerHTML =
+          `<div style="margin-bottom:6px; font-weight:700; color:var(--blue);">${escapeHTML(m.word)}${escapeHTML(reverseHint)}</div>` +
+          `<div class="field-grid">${fieldRow(ICONS.syn, 'green', 'مترادف', synList)}${fieldRow(ICONS.ant, 'red', 'متضاد', antList)}</div>`;
+      } else {
+        document.getElementById('synAntOutput').innerHTML = 'این واژه در فهرست مترادف/متضاد یافت نشد. (نمونه: دانش، آزادگی، سپهر، امید، صلح، راستی)';
+      }
     }
     function analyzeMorphology() {
       const w = normalizePersian(document.getElementById('morphInput').value);
@@ -1323,23 +1342,43 @@
     }
     function checkSpelling() {
       const raw = document.getElementById('spellInput').value.trim();
-      if (!raw) return toast('متنی برای بررسی وارد کنید', 'err');
+      if (!raw) return toast('کلمه یا متنی برای بررسی وارد کنید', 'err');
       const t = normalizePersian(raw);
-      const hits = SPELL_FIXES.filter(s => s.wrong !== s.right && t.includes(normalizePersian(s.wrong)));
+      const rows = [];
+      const seen = new Set();
+
+      SPELL_FIXES.forEach(s => {
+        const variants = (s.alts && s.alts.length ? s.alts : [s.wrong]).filter(v => normalizePersian(v) !== normalizePersian(s.right));
+        variants.forEach(v => {
+          const nv = normalizePersian(v);
+          if (nv && t.includes(nv) && !seen.has(s.right)) {
+            seen.add(s.right);
+            rows.push(`<div class="field-row"><span class="fr-ico red">${ICONS.ant}</span><div class="fr-content">غلط: <span class="spell-err">${escapeHTML(v)}</span> ← درست: <span class="spell-ok">${escapeHTML(s.right)}</span></div></div>`);
+          }
+        });
+      });
+
       const spaced = raw.match(/(^|\s)(می|نمی)\s+(?=[\u0600-\u06FF]+)/g);
-      let rows = hits.map(h => `<div class="field-row"><span class="fr-ico red">${ICONS.ant}</span><div class="fr-content">غلط احتمالی: <span class="spell-err">${escapeHTML(h.wrong)}</span> ← پیشنهاد: <span class="spell-ok">${escapeHTML(h.right)}</span></div></div>`);
       if (spaced && spaced.length) {
-        rows.push(`<div class="field-row"><span class="fr-ico red">${ICONS.ant}</span><div class="fr-content">فاصله‌گذاری: پس از <span class="spell-err">«می / نمی»</span> از نیم‌فاصله استفاده کنید.</div></div>`);
+        rows.push(`<div class="field-row"><span class="fr-ico red">${ICONS.ant}</span><div class="fr-content">فاصله‌گذاری: پس از <span class="spell-err">«می / نمی»</span> از نیم‌فاصله (‌) استفاده کنید.</div></div>`);
       }
+      if (/ي|ك/.test(raw)) {
+        rows.push(`<div class="field-row"><span class="fr-ico gold">${ICONS.info}</span><div class="fr-content">نگارشی: از حروف عربی <span class="spell-err">«ي / ك»</span> استفاده شده؛ شکل فارسی <span class="spell-ok">«ی / ک»</span> است.</div></div>`);
+      }
+
       document.getElementById('spellOutput').innerHTML = rows.length
-        ? rows.join('')
-        : `<div class="field-row"><span class="fr-ico green">${ICONS.check}</span><div class="fr-content spell-ok">غلط املایی شناخته‌شده‌ای یافت نشد.</div></div>`;
+        ? `<div class="field-grid">${rows.join('')}</div>`
+        : `<div class="field-row"><span class="fr-ico green">${ICONS.check}</span><div class="fr-content spell-ok">غلط املایی یا نگارشی در این عبارت یافت نشد.</div></div>`;
     }
     function fixSpelling() {
       const el = document.getElementById('spellInput');
       let t = normalizePersian(el.value);
-      SPELL_FIXES.forEach(s => { t = t.split(s.wrong).join(s.right); });
-      el.value = t; checkSpelling(); toast('اصلاح املایی انجام شد', 'ok');
+      SPELL_FIXES.forEach(s => {
+        const variants = (s.alts && s.alts.length ? s.alts : [s.wrong]).filter(v => v !== s.right);
+        variants.forEach(v => { t = t.split(normalizePersian(v)).join(s.right); });
+      });
+      t = t.replace(/(^|\s)(می|نمی)\s+(?=[\u0600-\u06FF]+)/g, '$1$2‌');
+      el.value = t; checkSpelling(); toast('اصلاح املایی و نگارشی انجام شد', 'ok');
     }
     function analyzeText() {
       const t = document.getElementById('textToolInput').value.trim();
@@ -1357,9 +1396,17 @@
     function explainProverb() {
       const q = normalizePersian(document.getElementById('provAskInput').value);
       if (!q) return toast('ضرب‌المثلی بنویسید', 'err');
-      const found = PROVERBS.find(p => normalizePersian(p.text).includes(q) || q.includes(normalizePersian(p.text).slice(0, 8)));
-      document.getElementById('provAskOutput').innerHTML = found
-        ? `<div class="field-row"><span class="fr-ico gold">${ICONS.quote}</span><div class="fr-content"><strong>${escapeHTML(found.text)}</strong><br/>معنی: ${escapeHTML(found.meaning)}</div></div>`
+      const qWords = q.split(/\s+/).filter(w => w.length > 1);
+      let best = null, bestScore = 0;
+      for (const p of PROVERBS) {
+        const pt = normalizePersian(p.text);
+        if (pt.includes(q) || q.includes(pt)) { best = p; bestScore = 999; break; }
+        let score = 0;
+        for (const w of qWords) if (pt.includes(w)) score++;
+        if (score > bestScore) { bestScore = score; best = p; }
+      }
+      document.getElementById('provAskOutput').innerHTML = (best && bestScore >= 1)
+        ? `<div class="field-row"><span class="fr-ico gold">${ICONS.quote}</span><div class="fr-content"><strong>${escapeHTML(best.text)}</strong><br/>معنی: ${escapeHTML(best.meaning)}</div></div>`
         : `<div class="field-row"><span class="fr-ico">${ICONS.info}</span><div class="fr-content">این ضرب‌المثل در فهرست آماده نبود؛ از گنجینه زیر می‌توانید موارد مشابه را ببینید.</div></div>`;
     }
     function renderProverbs() {
@@ -1401,9 +1448,15 @@
       let q = '', ans = '', pool = [];
       if (quizMode === 'spell') {
         const sp = SPELL_FIXES[quizIdx % SPELL_FIXES.length];
-        q = `نگارش درست کدام است؟`;
+        q = `(${quizIdx + 1}/${total}) نگارش درست کدام است؟`;
         ans = sp.right;
-        pool = [sp.wrong, normalizePersian(sp.wrong)];
+        const uniqueWrong = [...new Set((sp.alts || [sp.wrong]).filter(a => a && a !== ans))];
+        pool = uniqueWrong.slice(0, 3);
+        while (pool.length < 3) {
+          const fallback = SPELL_FIXES[(quizIdx + pool.length + 1) % SPELL_FIXES.length].wrong;
+          if (fallback !== ans && !pool.includes(fallback)) pool.push(fallback);
+          else break;
+        }
       } else {
         q = quizMode === 'meaning' ? `(${quizIdx + 1}/${total}) معنی «${it.word}» کدام است؟`
           : quizMode === 'syn' ? `(${quizIdx + 1}/${total}) مترادف «${it.word}» کدام است؟`
@@ -1528,4 +1581,3 @@
   </script>
 </body>
 </html>
-
