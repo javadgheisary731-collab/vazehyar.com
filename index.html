@@ -79,7 +79,7 @@
     .brand-info h1 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.15; white-space: nowrap; }
     .brand-info .slogan {
       font-size: 0.76rem; color: #E8CF78; font-weight: 500;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.35; white-space: normal;
     }
     .brand-info .dev {
       font-size: 0.67rem; color: rgba(255,255,255,0.8);
@@ -110,6 +110,21 @@
     }
     .desktop-nav button:hover, .desktop-nav button.active { background: var(--blue-soft); color: var(--blue); }
     [data-theme="dark"] .desktop-nav button.active { background: var(--gold-soft); color: var(--gold); }
+
+    @media (max-width: 560px) {
+      .app-header { padding: 8px 10px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand-info h1 { font-size: 0.98rem; }
+      .brand-info .slogan { font-size: 0.68rem; }
+      .brand-info .dev { font-size: 0.62rem; }
+      .header-actions { gap: 4px; }
+      .icon-btn { width: 32px; height: 32px; border-radius: 9px; }
+      main { padding: 12px 10px calc(var(--nav-h) + 22px); }
+      .search-hero { padding: 13px 12px; }
+      .btn-search { padding: 0 10px; font-size: 0.78rem; }
+      .card { padding: 13px; border-radius: 15px; }
+    }
 
     @media (min-width: 900px) {
       .desktop-nav { display: flex; }
@@ -401,7 +416,6 @@
     <div class="header-actions">
       <button class="icon-btn" title="جست‌وجو" onclick="nav('home'); document.getElementById('mainSearch').focus();" id="icoTopSearch"></button>
       <button class="icon-btn" title="تغییر حالت شب و روز" onclick="toggleTheme()" id="icoTopTheme"></button>
-      <button class="icon-btn" title="درباره" onclick="nav('about')" id="icoTopAbout"></button>
       <button class="icon-btn" title="تنظیمات" onclick="nav('settings')" id="icoTopSet"></button>
     </div>
   </header>
@@ -755,7 +769,7 @@
           <div class="designer-emblem" id="designerEmblem"></div>
           <div>
             <div style="font-weight:800; font-size:1.04rem;">جواد قیصری</div>
-            <div class="muted">طراح و توسعه‌دهنده واژه‌یار فارسی (VAZHEYAR · v4.0)</div>
+            <div class="muted">طراح و توسعه‌دهنده واژه‌یار فارسی (VAZHEYAR · v4.1)</div>
           </div>
         </div>
       </div>
@@ -1141,8 +1155,18 @@
         const res = await fetch(url); if (!res.ok) return null;
         const d = await res.json(); const f = Object.values(d?.query?.pages || {})[0];
         if (!f || f.missing !== undefined || !f.extract) return null;
-        return { title: f.title, text: f.extract.slice(0, 1000) + (f.extract.length > 1000 ? '...' : '') };
+        return { title: f.title, text: f.extract.slice(0, 1200) + (f.extract.length > 1200 ? '...' : '') };
       } catch { return null; }
+    }
+
+    async function fetchCombinedLexicon(word) {
+      const langs = /^[a-zA-Z\s-]+$/.test(word) ? ['en'] : ['fa', 'ar'];
+      const results = [];
+      for (const l of langs) {
+        const r = await fetchLexiconExtract(word, l);
+        if (r && r.text) results.push({ lang: l, text: r.text });
+      }
+      return results;
     }
 
     async function performSearch(override) {
@@ -1220,17 +1244,17 @@
         </article>
       `);
 
-      let extRaw = '';
-      let extCleaned = '';
+      let extSections = [];
+      let extCleanedAll = '';
       if (navigator.onLine) {
-        const ext = await fetchLexiconExtract(q, /^[a-zA-Z\s-]+$/.test(q) ? 'en' : 'fa');
-        if (ext && ext.text) {
-          extRaw = ext.text;
-          extCleaned = cleanWikiText(ext.text);
-        }
+        const combined = await fetchCombinedLexicon(q);
+        extSections = combined;
+        extCleanedAll = combined.map(c => cleanWikiText(c.text)).join('\n\n');
       }
 
-      if (local.length === 0 && extRaw) {
+      const renderedExtHTML = extSections.map(c => formatWikiSectionsHTML(c.text)).join('');
+
+      if (local.length === 0 && renderedExtHTML) {
         const md0 = morphData(q);
         cards.unshift(`
           <article class="res-item" id="resCard-loc-ext">
@@ -1241,7 +1265,7 @@
                 <span class="badge gold">واژه‌نامه جامع</span>
               </div>
               <div style="display:flex; gap:5px;">
-                <button class="btn btn-secondary btn-sm" onclick="copyText(${JSON.stringify(q + ': ' + extCleaned)})">کپی</button>
+                <button class="btn btn-secondary btn-sm" onclick="copyText(${JSON.stringify(q + ': ' + extCleanedAll)})">کپی</button>
                 <button class="btn btn-danger btn-sm" onclick="document.getElementById('resCard-loc-ext').remove()">حذف</button>
               </div>
             </div>
@@ -1249,13 +1273,13 @@
               <div class="graphic-stat"><span class="gs-ico gold">${ICONS.tag}</span><div class="gs-text"><span class="gs-label">نوع واژه</span><span class="gs-val">تکمیلی</span></div></div>
               <div class="graphic-stat"><span class="gs-ico green">${ICONS.ruler}</span><div class="gs-text"><span class="gs-label">تعداد حروف</span><span class="gs-val">${md0.len} حرف</span></div></div>
             </div>
-            <div class="field-grid" style="gap:8px;">
-              ${formatWikiSectionsHTML(extRaw)}
+            <div class="field-grid" style="gap:6px;">
+              ${renderedExtHTML}
             </div>
           </article>
         `);
-      } else if (local.length > 0 && extRaw) {
-        cards[0] = cards[0].replace('</article>', `<div class="field-grid" style="margin-top:8px; gap:8px;">${formatWikiSectionsHTML(extRaw)}</div></article>`);
+      } else if (local.length > 0 && renderedExtHTML) {
+        cards[0] = cards[0].replace('</article>', `<div class="field-grid" style="margin-top:8px; gap:6px;">${renderedExtHTML}</div></article>`);
       }
       document.getElementById('resultsContainer').innerHTML = cards.join('');
     }
@@ -1504,3 +1528,4 @@
   </script>
 </body>
 </html>
+
